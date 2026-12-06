@@ -77,9 +77,18 @@ a{color:inherit}
         <p>A Chrome side panel for Whatnot surprise sets: live chase odds, value per spot, and where the next hits should land.</p>
         <style>
 .shot{display:block;width:100%;max-width:420px;height:auto;margin-inline:auto;border-radius:16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+.sw{position:relative;max-width:540px;margin-inline:auto;border-radius:16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);overflow:hidden}
+.scrollwin{height:680px;overflow-y:auto;overscroll-behavior:contain;background:#fff;scrollbar-width:thin;scrollbar-color:#14B8A6 #E2E8F0}
+.scrollwin::-webkit-scrollbar{width:8px}.scrollwin::-webkit-scrollbar-track{background:#E2E8F0}.scrollwin::-webkit-scrollbar-thumb{background:#14B8A6;border-radius:8px}
+.scrollwin:focus-visible{outline:3px solid #5EEAD4;outline-offset:-3px}
+.scrollwin img{display:block;width:100%;height:auto}
+iframe.scrollwin{display:block;width:100%;border:0;overflow:auto}
+.reset{font:inherit;font-size:12px;color:#5EEAD4;background:none;border:0;text-decoration:underline;cursor:pointer;padding:4px;min-height:32px}
+.sw::after{content:"";position:absolute;left:0;right:8px;bottom:0;height:48px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none}
+@media(max-width:600px){.scrollwin{height:560px}}
 .sample{font-size:12px;color:#94A3B8;text-align:center;margin:8px 0 0}
 </style>
-        <figure style="margin:0"><img class="shot" src="panel.webp" width="400" height="680" alt="The SetShark side panel mid-set: 14% chase odds on the next spot, $5.66 average value per spot, 29 of 36 spots left, the F.I.A.R. streak bar, the chase racetrack and a Good buy verdict"><figcaption class="sample">The real panel (α6.69) with sample numbers</figcaption></figure>
+        <figure style="margin:0"><div class="sw"><div class="scrollwin" tabindex="0" aria-label="The full SetShark side panel (α7.0.1) with sample numbers. Scroll to see every section."><img src="panel-full.webp" width="540" height="4421" alt="The SetShark side panel mid-set, top to bottom: stats, F.I.A.R., chase racetrack and Good buy verdict; If you wait forecast; What's left; Pull log; Set checklist; Saved comps; Pattern tests"></div></div><figcaption class="sample">Scroll inside the panel to see every section · α7.0.1 with sample numbers</figcaption></figure>
         <a class="btn" href="#features">See what it does</a>
       </div>
       <div class="card sellc">
