@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://setshark.app/sitemap.xml

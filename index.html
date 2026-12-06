@@ -3,11 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SetShark</title>
-<meta name="description" content="SetShark is a Chrome side panel for Whatnot surprise-set buyers: live chase odds, value per spot, and where the next hits should land.">
-<meta property="og:title" content="SetShark — know the odds on every spot">
-<meta property="og:description" content="Live chase odds, value per spot, and a racetrack of where the remaining hits should land. For Whatnot surprise-set buyers.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230F1B33'/%3E%3Cpath d='M12 104 C14 62 44 18 104 10 C80 26 66 52 76 78 C80 90 92 100 108 104 Z' fill='%2314B8A6'/%3E%3C/svg%3E">
+<title>SetShark: live odds for Whatnot surprise sets</title>
+<meta name="description" content="SetShark is a free Chrome side panel for Whatnot surprise-set buyers: live chase odds on the next spot, average value per spot, floors in a row, and a racetrack of where the remaining hits should land.">
+<link rel="canonical" href="https://setshark.app/">
+<meta name="theme-color" content="#0F1B33">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SetShark">
+<meta property="og:url" content="https://setshark.app/">
+<meta property="og:title" content="SetShark: Never Swim Blind">
+<meta property="og:description" content="Live chase odds, value per spot and a racetrack of where the remaining hits should land. For Whatnot surprise-set buyers.">
+<meta property="og:image" content="https://setshark.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SetShark logo, the tagline Never Swim Blind, and the SetShark side panel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SetShark: Never Swim Blind">
+<meta name="twitter:description" content="Live chase odds and value per spot for Whatnot surprise sets.">
+<meta name="twitter:image" content="https://setshark.app/og.png">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://setshark.app/#org","name":"SetShark","url":"https://setshark.app/","logo":"https://setshark.app/icon-512.png"},
+{"@type":"WebSite","@id":"https://setshark.app/#site","name":"SetShark","url":"https://setshark.app/","publisher":{"@id":"https://setshark.app/#org"}},
+{"@type":"SoftwareApplication","name":"SetShark","applicationCategory":"BrowserApplication","operatingSystem":"Chrome","description":"A Chrome side panel for Whatnot surprise-set buyers that shows live chase odds, value per spot, floors in a row and where the remaining hits should land.","publisher":{"@id":"https://setshark.app/#org"},"image":"https://setshark.app/og.png"}
+]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -35,7 +58,7 @@ a{color:inherit}
 
 <style>
 .hero{background:var(--navy);color:#fff;padding:clamp(36px,6vw,72px) 0 clamp(40px,6vw,80px);text-align:center}
-.mark{display:flex;align-items:center;justify-content:center;gap:16px}
+.mark{margin:0;font-size:inherit;display:flex;align-items:center;justify-content:center;gap:16px}
 .mark .logo{width:clamp(56px,8vw,84px);height:clamp(56px,8vw,84px)}
 .mark b{font-family:"Space Grotesk",sans-serif;font-size:clamp(40px,7vw,68px);font-weight:700;letter-spacing:-.02em}
 .tagline{font-family:"Space Grotesk",sans-serif;font-size:clamp(22px,3vw,30px);color:#5EEAD4;margin:10px 0 clamp(28px,4vw,44px)}
@@ -67,7 +90,7 @@ a{color:inherit}
 </style>
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="mark"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="nU"><path d="M102 22 C70 26 30 46 34 62 C38 76 68 70 70 82 C72 94 44 102 4 100 L0 100 L0 0 L120 0 L120 22 Z"/></clipPath><clipPath id="nD"><path d="M102 22 C70 26 30 46 34 62 C38 76 68 70 70 82 C72 94 44 102 4 100 L0 100 L0 120 L120 120 L120 22 Z"/></clipPath><path id="nS" d="M102 22 C70 26 30 46 34 62 C38 76 68 70 70 82 C72 94 44 102 4 100"/></defs><rect width="120" height="120" rx="26" fill="#fff"/><path clip-path="url(#nU)" d="M12 104 C14 62 44 18 104 10 C80 26 66 52 76 78 C80 90 92 100 108 104 Z" fill="#0F1B33"/><path clip-path="url(#nD)" d="M12 104 C14 62 44 18 104 10 C80 26 66 52 76 78 C80 90 92 100 108 104 Z" fill="#14B8A6"/><g stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"><use href="#nS" transform="translate(-3.92 -.84)"/><use href="#nS" transform="translate(-3.27 -.7)"/><use href="#nS" transform="translate(-2.61 -.56)"/><use href="#nS" transform="translate(-1.96 -.42)"/><use href="#nS" transform="translate(-1.31 -.28)"/><use href="#nS" transform="translate(-.65 -.14)"/><use href="#nS"/><use href="#nS" transform="translate(.65 .14)"/><use href="#nS" transform="translate(1.31 .28)"/><use href="#nS" transform="translate(1.96 .42)"/><use href="#nS" transform="translate(2.61 .56)"/><use href="#nS" transform="translate(3.27 .7)"/><use href="#nS" transform="translate(3.92 .84)"/></g></svg><b>SetShark</b></div>
+    <h1 class="mark"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="nU"><path d="M102 22 C70 26 30 46 34 62 C38 76 68 70 70 82 C72 94 44 102 4 100 L0 100 L0 0 L120 0 L120 22 Z"/></clipPath><clipPath id="nD"><path d="M102 22 C70 26 30 46 34 62 C38 76 68 70 70 82 C72 94 44 102 4 100 L0 100 L0 120 L120 120 L120 22 Z"/></clipPath><path id="nS" d="M102 22 C70 26 30 46 34 62 C38 76 68 70 70 82 C72 94 44 102 4 100"/></defs><rect width="120" height="120" rx="26" fill="#fff"/><path clip-path="url(#nU)" d="M12 104 C14 62 44 18 104 10 C80 26 66 52 76 78 C80 90 92 100 108 104 Z" fill="#0F1B33"/><path clip-path="url(#nD)" d="M12 104 C14 62 44 18 104 10 C80 26 66 52 76 78 C80 90 92 100 108 104 Z" fill="#14B8A6"/><g stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"><use href="#nS" transform="translate(-3.92 -.84)"/><use href="#nS" transform="translate(-3.27 -.7)"/><use href="#nS" transform="translate(-2.61 -.56)"/><use href="#nS" transform="translate(-1.96 -.42)"/><use href="#nS" transform="translate(-1.31 -.28)"/><use href="#nS" transform="translate(-.65 -.14)"/><use href="#nS"/><use href="#nS" transform="translate(.65 .14)"/><use href="#nS" transform="translate(1.31 .28)"/><use href="#nS" transform="translate(1.96 .42)"/><use href="#nS" transform="translate(2.61 .56)"/><use href="#nS" transform="translate(3.27 .7)"/><use href="#nS" transform="translate(3.92 .84)"/></g></svg><b>SetShark</b></h1>
     <p class="tagline">Never Swim <span class="blind">Blind</span>.</p>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ripple" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.09" numOctaves="2" seed="3" result="n"><animate attributeName="baseFrequency" dur="7s" values="0.012 0.09;0.016 0.12;0.012 0.09" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.7"/></filter></svg>
     <div class="duo">
