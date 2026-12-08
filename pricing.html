@@ -106,13 +106,16 @@ import { getFirestore, collection, query, where, getDocs, getDoc, doc, onSnapsho
 
 const CHROME_STORE_URL = '';   // set once the extension is published
 const APEX_LIVE = false;       // flip to true when Apex launches
-const PLUS_REGULAR_CENTS = 3900; // SetShark+ regular price; a lower Stripe price shows as a launch deal
-const PLUS_LAUNCH_CAP = 100;     // launch price for the first N buyers (config/plusLaunch {cap, sold} overrides and adds "N left")
-let launch = { cap: PLUS_LAUNCH_CAP, sold: null };
+// SetShark+ price comes from config/plusLaunch (public), never from the prices list.
+const PLUS_FALLBACK_PRICE_ID = 'price_1UkSRyINVPH0wg8nprWYA59H'; // launch price; the server picks the right one anyway
+const PLUS_LAUNCH_CENTS = 2900, PLUS_REGULAR_CENTS = 3900, PLUS_LAUNCH_CAP = 100;
+let launch = null;               // config/plusLaunch once loaded
+const priceAmount = {};          // price id -> {amount, currency}, for labels only
+const TAX_NOTE = '<span class="sub muted">Plus applicable sales tax. Payments and tax handled by Stripe.</span>';
 const db = getFirestore(app);
 const $ = s => document.querySelector(s);
 const note = $('#note');
-function say(text, kind = 'info') { note.className = 'msg ' + kind; note.textContent = text; note.hidden = !text; }
+function say(text, kind = 'info', html) { note.className = 'msg ' + kind; if (html) note.innerHTML = html; else note.textContent = text; note.hidden = !(text || html); }
 
 const qs = new URLSearchParams(location.search);
 if (qs.get('checkout') === 'cancelled') { say('Checkout cancelled. You weren’t charged.'); history.replaceState(null, '', '/pricing'); }
@@ -138,6 +141,7 @@ async function loadPrices() {
     for (const pr of ps.docs) {
       const d = pr.data(), item = { id: pr.id, amount: d.unit_amount, currency: d.currency, type: d.type, interval: d.interval };
       if (item.amount == null) continue;
+      priceAmount[pr.id] = { amount: d.unit_amount, currency: d.currency };
       if (tier === 'plus' && d.type === 'one_time') prices.plus = item;
       if (tier === 'apex' && d.type === 'recurring' && (d.interval === 'month' || d.interval === 'year')) prices.apex[d.interval] = item;
     }
@@ -145,14 +149,25 @@ async function loadPrices() {
 }
 function paintPrices(failed) {
   const pp = $('[data-price="plus"] .amt'), ap = $('[data-price="apex"] .amt');
-  if (failed) { pp.innerHTML = ap.innerHTML = '<span class="skel">Coming soon</span>'; return; }
-  const pl = prices.plus;
-  const deal = pl && PLUS_REGULAR_CENTS && pl.amount < PLUS_REGULAR_CENTS;
-  pp.innerHTML = pl ? (deal ? '<s class="was">' + money(PLUS_REGULAR_CENTS, pl.currency) + '</s> ' : '') + money(pl.amount, pl.currency) + '<small>one time</small>' : '<span class="skel">Coming soon</span>';
-  const dn = $('#plusDeal'); dn.hidden = !deal; if (deal) {
-    const left = launch.sold == null ? null : Math.max(0, launch.cap - launch.sold);
-    dn.textContent = 'Launch price for the first ' + launch.cap.toLocaleString('en-US') + ' buyers' + (left != null ? ' · ' + left.toLocaleString('en-US') + ' left' : '') + '. Regular price ' + money(PLUS_REGULAR_CENTS, pl.currency) + '.';
+  // SetShark+: launch price unless config/plusLaunch says the launch is closed.
+  const amt = (id, cents) => (id && priceAmount[id]) ? priceAmount[id] : { amount: cents, currency: 'usd' };
+  const closed = !!(launch && launch.closed && !launch.open);
+  const reg = amt(launch && launch.regularPriceId, PLUS_REGULAR_CENTS);
+  const lau = amt(launch && launch.launchPriceId, PLUS_LAUNCH_CENTS);
+  const dn = $('#plusDeal');
+  if (closed) {
+    pp.innerHTML = money(reg.amount, reg.currency) + '<small>one time</small>';
+    dn.hidden = true;
+  } else {
+    pp.innerHTML = '<s class="was">' + money(reg.amount, reg.currency) + '</s> ' + money(lau.amount, lau.currency) + '<small>one time</small>';
+    const cap = (launch && launch.cap > 0) ? launch.cap : PLUS_LAUNCH_CAP;
+    const left = launch && typeof launch.left === 'number' ? Math.max(0, launch.left) : null;
+    dn.textContent = left != null
+      ? left.toLocaleString('en-US') + ' of ' + cap.toLocaleString('en-US') + ' launch spots left'
+      : 'Launch price for the first ' + cap.toLocaleString('en-US') + ' buyers';
+    dn.hidden = false;
   }
+  if (failed) { ap.innerHTML = '<span class="skel">Coming soon</span>'; return; }
   const m = prices.apex.month, y = prices.apex.year;
   if (m && y) {
     const c = $('#tier-apex [data-cycle]'); c.hidden = false;
@@ -168,6 +183,7 @@ function paintPrices(failed) {
 
 // ---- who is looking ----
 let user = null, plan = 'free', planKnown = false, pricesFailed = false;
+const plusPriceId = () => (launch && launch.currentPriceId) || PLUS_FALLBACK_PRICE_ID;
 
 function cta(tier) { return $(`[data-cta="${tier}"]`); }
 function state(text, mine) { return `<div class="state${mine ? ' mine' : ''}">${text}</div>`; }
@@ -180,7 +196,7 @@ function paint() {
   // SetShark+
   const plus = cta('plus'), apex = cta('apex');
   if (!user) {
-    plus.innerHTML = prices.plus ? `<a class="btn" href="${signinHref('/pricing')}">Sign in to buy</a>` : state('Coming soon');
+    plus.innerHTML = `<a class="btn" href="${signinHref('/pricing')}">Sign in to buy</a>` + TAX_NOTE;
     if (APEX_LIVE) apex.innerHTML = prices.apex[apexCycle] ? `<a class="btn" href="${signinHref('/pricing')}">Sign in to subscribe</a>` : state('Coming soon');
     else waitlist(apex);
     return;
@@ -194,10 +210,10 @@ function paint() {
   if (plan === 'plus') {
     plus.innerHTML = state('You own SetShark+', true);
   } else {
-    plus.innerHTML = prices.plus ? '<button type="button" data-buy="plus">Get SetShark+</button>' : state('Coming soon');
+    plus.innerHTML = '<button type="button" data-buy="plus">Get SetShark+</button>' + TAX_NOTE;
   }
   const a = prices.apex[apexCycle];
-  if (APEX_LIVE) apex.innerHTML = a ? `<button type="button" data-buy="apex">${plan === 'plus' ? 'Upgrade to Apex' : 'Get Apex'}</button>` : state('Coming soon');
+  if (APEX_LIVE) apex.innerHTML = a ? `<button type="button" data-buy="apex">${plan === 'plus' ? 'Upgrade to Apex' : 'Get Apex'}</button>` + TAX_NOTE : state('Coming soon');
   else waitlist(apex);
   document.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => checkout(b));
 }
@@ -238,14 +254,14 @@ function waitlist(box) {
 
 async function checkout(btn) {
   const tier = btn.dataset.buy;
-  const price = tier === 'plus' ? prices.plus : prices.apex[apexCycle];
-  if (!user || !price) return;
+  const priceId = tier === 'plus' ? plusPriceId() : (prices.apex[apexCycle] && prices.apex[apexCycle].id);
+  if (!user || !priceId) return;
   const all = document.querySelectorAll('[data-buy]'); all.forEach(b => b.disabled = true);
   const label = btn.textContent; btn.textContent = 'Opening checkout…'; say('');
   const reset = () => { all.forEach(b => b.disabled = false); btn.textContent = label; };
   try {
     const ref = await addDoc(collection(db, 'customers', user.uid, 'checkout_sessions'), {
-      price: price.id,
+      price: priceId,
       mode: tier === 'plus' ? 'payment' : 'subscription',
       success_url: 'https://setshark.app/account?checkout=success',
       cancel_url: 'https://setshark.app/pricing?checkout=cancelled',
@@ -254,7 +270,14 @@ async function checkout(btn) {
     const timer = setTimeout(() => { stop(); reset(); say('Checkout is taking too long to open. Try again in a moment.', 'err'); }, 30000);
     const stop = onSnapshot(ref, snap => {
       const d = snap.data() || {};
-      if (d.error) { clearTimeout(timer); stop(); reset(); say(d.error.message || 'Checkout couldn’t start. Try again.', 'err'); }
+      if (d.error) {
+        clearTimeout(timer); stop(); reset();
+        const code = d.error.code || d.error.type || '';
+        if (code === 'already-owned' || /already-owned/.test(d.error.message || '')) {
+          say('', 'info', 'You already own SetShark+. <a href="/account">Go to your account</a>.');
+          if (tier === 'plus') { plan = plan === 'apex' ? 'apex' : 'plus'; paint(); }
+        } else say(d.error.message || 'Checkout couldn’t start. Try again.', 'err');
+      }
       else if (d.url) { clearTimeout(timer); stop(); location.assign(d.url); }
     }, e => { clearTimeout(timer); reset(); say(friendlyError(e), 'err'); });
   } catch (e) { reset(); say(friendlyError(e), 'err'); }
@@ -265,16 +288,19 @@ onUser(u => {
   user = u; planKnown = false; plan = 'free';
   if (stopPlan) { stopPlan(); stopPlan = null; }
   if (u) stopPlan = onSnapshot(doc(db, 'users', u.uid), s => {
-    const p = s.exists() ? s.data().plan : null;
-    plan = p === 'apex' || p === 'plus' ? p : 'free'; planKnown = true; paint();
+    const d = s.exists() ? s.data() : {};
+    plan = (d.plan === 'apex' || d.apex === true) ? 'apex' : (d.plan === 'plus' || d.plus === true) ? 'plus' : 'free';
+    planKnown = true; paint();
   }, () => { planKnown = true; paint(); });
   paint();
 });
 
 document.querySelectorAll('[data-soon]').forEach(n => n.hidden = APEX_LIVE);
 paint();
-try { await loadPrices(); } catch (e) { pricesFailed = true; console.warn('prices', e); }
-try { const c = await getDoc(doc(db, 'config', 'plusLaunch')); if (c.exists()) { const d = c.data(); if (d.cap > 0) launch.cap = d.cap; if (typeof d.sold === 'number') launch.sold = d.sold; } } catch {}
+await Promise.all([
+  getDoc(doc(db, 'config', 'plusLaunch')).then(c => { if (c.exists()) launch = c.data(); }).catch(e => console.warn('plusLaunch', e)),
+  loadPrices().catch(e => { pricesFailed = true; console.warn('prices', e); })
+]);
 paint();
 </script>
 </body>
