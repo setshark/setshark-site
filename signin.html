@@ -92,7 +92,8 @@ const err = (box, e) => { box.textContent = typeof e === 'string' ? e : friendly
 const busy = (btn, on, label) => { btn.disabled = on; if (label) btn.textContent = on ? 'One moment…' : label; };
 const go = () => location.replace(next);
 const needsVerify = u => u && !u.emailVerified && u.providerData.some(p => p.providerId === 'password');
-const continueUrl = () => ({ url: location.origin + next });
+// Emails open Firebase's own page for now; this brings people back to the site afterwards.
+const continueUrl = () => ({ url: 'https://setshark.app/account' });
 
 function setMode(m) {
   mode = m;
@@ -142,7 +143,7 @@ $('fForgot').onsubmit = async ev => {
   ev.preventDefault(); $('ferr').hidden = $('fok').hidden = true;
   const email = $('femail').value.trim();
   if (!email) return err($('ferr'), 'Enter your email.');
-  try { await sendPasswordResetEmail(auth, email, { url: location.origin + '/signin' }); }
+  try { await sendPasswordResetEmail(auth, email, continueUrl()); }
   catch (e) { if (e.code !== 'auth/user-not-found') return err($('ferr'), e); }
   $('fok').textContent = 'If there’s an account for ' + email + ', a reset link is on its way.'; $('fok').hidden = false;
 };

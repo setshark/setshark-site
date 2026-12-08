@@ -276,7 +276,7 @@ async function checkout(btn) {
         if (code === 'already-owned' || /already-owned/.test(d.error.message || '')) {
           say('', 'info', 'You already own SetShark+. <a href="/account">Go to your account</a>.');
           if (tier === 'plus') { plan = plan === 'apex' ? 'apex' : 'plus'; paint(); }
-        } else say(d.error.message || 'Checkout couldn’t start. Try again.', 'err');
+        } else { console.warn('checkout error', d.error); say('', 'err', 'Checkout couldn’t start. Try again or email <a href="mailto:hello@setshark.app">hello@setshark.app</a>.'); }
       }
       else if (d.url) { clearTimeout(timer); stop(); location.assign(d.url); }
     }, e => { clearTimeout(timer); reset(); say(friendlyError(e), 'err'); });

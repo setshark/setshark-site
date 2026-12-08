@@ -226,7 +226,7 @@ function confirmApexOff() {
 }
 
 $('resend').onclick = async () => {
-  try { await sendEmailVerification(user, { url: location.origin + '/account' }); say('Verification email sent to ' + user.email + '.'); }
+  try { await sendEmailVerification(user, { url: 'https://setshark.app/account' }); say('Verification email sent to ' + user.email + '.'); }
   catch (e) { say(friendlyError(e), 'err'); }
 };
 
