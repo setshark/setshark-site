@@ -55,10 +55,6 @@ a{color:inherit}
 </style>
 <script src="/consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TC5J622N6D"></script>
-<style>#cc{position:fixed;left:16px;right:16px;bottom:16px;max-width:420px;margin:0 auto;padding:14px 16px;border-radius:12px;background:var(--navy);color:#F1F5F9;font-size:14px;line-height:1.45;box-shadow:0 8px 30px rgba(0,0,0,.35);z-index:50;display:none}
-#cc p{margin:0 0 10px}#cc .b{display:flex;gap:8px;justify-content:flex-end}
-#cc button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:7px 14px;cursor:pointer}
-#cc .y{background:var(--teal);color:#0A1222}#cc .n{background:transparent;color:#CBD5E1;border:1px solid #334155}</style>
 </head>
 <body>
 
@@ -93,8 +89,15 @@ a{color:inherit}
 .orow span{display:block;font-size:11px;color:#94A3B8}.orow strong{font-family:"Space Grotesk",sans-serif;font-size:18px}
 
 @media(max-width:820px){.duo{grid-template-columns:1fr}}
+.hero{position:relative}
+.topnav{position:absolute;top:14px;right:max(5vw,18px);display:flex;gap:6px;font-size:15px;z-index:2}
+.topnav a{color:#CBD5E1;text-decoration:none;padding:8px 12px;border-radius:8px;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.topnav a:hover{color:#fff;background:rgba(255,255,255,.08)}.topnav a.acct{border:1px solid #334566}
+@media(max-width:600px){.hero{padding-top:64px}}
+
 </style>
 <header class="hero" id="top">
+  <nav class="topnav" aria-label="Main"><a href="/pricing">Pricing</a><a class="acct" data-acct href="/signin">Sign in</a></nav>
   <div class="wrap">
     <h1 class="mark"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="nU"><path d="M102 22 C70 26 30 46 34 62 C38 76 68 70 70 82 C72 94 44 102 4 100 L0 100 L0 0 L120 0 L120 22 Z"/></clipPath><clipPath id="nD"><path d="M102 22 C70 26 30 46 34 62 C38 76 68 70 70 82 C72 94 44 102 4 100 L0 100 L0 120 L120 120 L120 22 Z"/></clipPath><path id="nS" d="M102 22 C70 26 30 46 34 62 C38 76 68 70 70 82 C72 94 44 102 4 100"/></defs><rect width="120" height="120" rx="26" fill="#fff"/><path clip-path="url(#nU)" d="M12 104 C14 62 44 18 104 10 C80 26 66 52 76 78 C80 90 92 100 108 104 Z" fill="#0F1B33"/><path clip-path="url(#nD)" d="M12 104 C14 62 44 18 104 10 C80 26 66 52 76 78 C80 90 92 100 108 104 Z" fill="#14B8A6"/><g stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"><use href="#nS" transform="translate(-3.92 -.84)"/><use href="#nS" transform="translate(-3.27 -.7)"/><use href="#nS" transform="translate(-2.61 -.56)"/><use href="#nS" transform="translate(-1.96 -.42)"/><use href="#nS" transform="translate(-1.31 -.28)"/><use href="#nS" transform="translate(-.65 -.14)"/><use href="#nS"/><use href="#nS" transform="translate(.65 .14)"/><use href="#nS" transform="translate(1.31 .28)"/><use href="#nS" transform="translate(1.96 .42)"/><use href="#nS" transform="translate(2.61 .56)"/><use href="#nS" transform="translate(3.27 .7)"/><use href="#nS" transform="translate(3.92 .84)"/></g></svg><b>SetShark</b></h1>
     <p class="tagline">Never Swim <span class="blind">Blind</span>.</p>
@@ -170,12 +173,11 @@ footer .brand{font-size:18px;color:var(--ink);text-decoration:none}footer .logo{
 <footer>
   <div class="wrap">
     <a class="brand" href="#top"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#0F1B33"/><path d="M12 104 C14 62 44 18 104 10 C80 26 66 52 76 78 C80 90 92 100 108 104 Z" fill="#14B8A6"/></svg>SetShark</a>
-    <span>© <span id="yr">2026</span> SetShark. Not affiliated with or endorsed by Whatnot. · <a href="/privacy" style="color:inherit">Privacy</a></span>
+    <span>© <span id="yr">2026</span> SetShark. Not affiliated with or endorsed by Whatnot.</span>
+    <span class="flinks"><a href="/pricing">Pricing</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refunds">Refunds</a></span>
   </div>
 </footer>
 <script>{const y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();}</script>
-<div id="cc" role="dialog" aria-label="Cookie choice"><p>We use cookies to count visits so we know what's working. No ads, nothing sold. <a href="/privacy" style="color:#5EEAD4">Privacy</a></p><div class="b"><button class="n" type="button">No thanks</button><button class="y" type="button">OK</button></div></div>
-<script>(function(){var c=document.getElementById('cc');if(!window.ssConsent||!ssConsent.needsBanner)return;c.style.display='block';
-c.querySelector('.y').onclick=function(){ssConsent.set('yes');c.style.display='none'};c.querySelector('.n').onclick=function(){ssConsent.set('no');c.style.display='none'}})();</script>
+<script type="module" src="/auth.js"></script>
 </body>
 </html>

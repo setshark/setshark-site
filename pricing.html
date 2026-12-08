@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing · SetShark</title>
+<meta name="description" content="SetShark is free. SetShark+ is a one-time unlock for the pattern tools and Auto-comp. SetShark Apex adds expanded pattern tools, premium price guides and the shared comp library.">
+<link rel="canonical" href="https://setshark.app/pricing">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<script src="/consent.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TC5J622N6D"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#14B8A6" fill-opacity=".12"/><path d="M12 104 C14 62 44 18 104 10 C80 26 66 52 76 78 C80 90 92 100 108 104 Z" fill="#14B8A6"/></svg>SetShark</a>
+  <nav aria-label="Main"><a href="/pricing" aria-current="page">Pricing</a><a class="acct" data-acct href="/signin">Sign in</a></nav>
+</div></header>
+<main>
+<style>
+.head{text-align:center;max-width:680px;margin:0 auto 34px}
+.head .lede{margin-bottom:0}
+@media(min-width:860px){.head{max-width:none}.head .lede{white-space:nowrap}}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+.tier.best{border:2px solid var(--teal);position:relative}
+.tier.best::before{content:"Best value";position:absolute;top:-12px;left:22px;background:var(--teal);color:#0A1222;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.tier h2{margin:0;font-size:24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.soon{font-family:Inter,sans-serif;font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:#0A1222;background:var(--teal);border-radius:999px;padding:3px 10px}
+.tag{color:var(--sub);margin:4px 0 14px;font-size:15px}
+.price{margin:0 0 6px;font-family:"Space Grotesk",Inter,sans-serif;font-size:34px;font-weight:700;line-height:1.1}
+.price small{font-family:Inter,sans-serif;font-size:15px;font-weight:500;color:var(--sub);margin-left:4px}
+.skel{color:var(--sub)}
+.was{font-size:22px;color:var(--sub);font-weight:500;text-decoration-thickness:2px;margin-right:4px}
+.deal{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--good)}
+.cycle{display:flex;gap:4px;border:1px solid var(--line);border-radius:10px;padding:3px;margin:4px 0 6px;align-self:flex-start}
+.cycle button{min-height:30px;padding:3px 12px;font-size:13px;background:transparent;color:var(--sub)}
+.cycle button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.cta{margin:12px 0 18px;min-height:46px}
+.cta .btn,.cta button{width:100%}
+.cta .state{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;border:1px dashed var(--line);color:var(--sub);font-weight:600;font-size:15px;text-align:center;padding:0 10px}
+.cta .state.mine{border-style:solid;border-color:var(--teal);color:var(--good)}
+.cta .sub{display:block;text-align:center;font-size:13px;margin-top:6px}
+.wl{display:flex;flex-direction:column}.wl input{min-height:46px}
+.feat{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15px}
+.feat li{display:flex;gap:10px;margin:0}
+.feat li>span:first-child{width:1em;flex:none;text-align:center}
+.feat .y{color:var(--good);font-weight:700}.feat .n{color:var(--sub)}
+.feat li.off span{color:var(--sub)}
+.feat small{display:block;color:var(--sub);font-size:13px;margin-top:2px}
+.fine{max-width:760px;margin:30px auto 0;text-align:center}
+@media(max-width:860px){.tiers{grid-template-columns:1fr;max-width:480px;margin:0 auto}}
+</style>
+<div class="wrap">
+  <div class="head">
+    <h1>Pricing</h1>
+    <p class="lede">Start free, pay once, or go Apex and swim at the top of the food chain.</p>
+  </div>
+  <div id="note" class="msg info" role="status" hidden style="max-width:680px;margin:0 auto 22px"></div>
+  <div class="tiers">
+    <article class="tier" id="tier-free">
+  <h2>SetShark</h2>
+  <p class="tag">The live tracker.</p>
+  <p class="price" data-price="free"><span class="amt">Free</span></p>
+  
+  <div class="cycle" data-cycle hidden></div>
+  <div class="cta" data-cta="free"></div>
+  <ul class="feat"><li class="on"><span class="y" aria-label="Included">✓</span><span>Live odds, value per spot, spots left and F.I.A.R.<small>F.I.A.R. (Floors In A Row) counts the spots since the last chase hit, so you can see when a set is running cold.</small></span></li><li class="on"><span class="y" aria-label="Included">✓</span><span>Loads the set’s checklist for you<small>Pulls the item list straight from the show. No typing it in.</small></span></li><li class="on"><span class="y" aria-label="Included">✓</span><span>Logs every pull automatically<small>Live as items are revealed, with hand logging as a backup.</small></span></li><li class="on"><span class="y" aria-label="Included">✓</span><span>Comp values you type in yourself</span></li><li class="off"><span class="n" aria-label="Not included">–</span><span>Pattern tools: chase racetrack, “If you wait…”, pattern tests</span></li><li class="off"><span class="n" aria-label="Not included">–</span><span>Auto-comp from eBay sold prices</span></li><li class="off"><span class="n" aria-label="Not included">–</span><span>Premium price guides</span></li><li class="off"><span class="n" aria-label="Not included">–</span><span>Shared comp library<small>Comps you save are shared anonymously to help build it. Required on the free plan.</small></span></li><li class="off"><span class="n" aria-label="Not included">–</span><span>Cloud backup and sync</span></li></ul>
+</article>
+    <article class="tier" id="tier-plus">
+  <h2>SetShark+</h2>
+  <p class="tag">Pay once, keep it.</p>
+  <p class="price" data-price="plus"><span class="amt"><span class="skel">…</span></span></p>
+  <p class="deal" id="plusDeal" hidden></p>
+  <div class="cycle" data-cycle hidden></div>
+  <div class="cta" data-cta="plus"></div>
+  <ul class="feat"><li class="on"><span class="y" aria-label="Included">✓</span><span>Everything in SetShark</span></li><li class="on"><span class="y" aria-label="Included">✓</span><span>Pattern tools: chase racetrack, “If you wait…”, pattern tests<small>Learned from your own sets.</small></span></li><li class="on"><span class="y" aria-label="Included">✓</span><span>Auto-comp from eBay sold prices</span></li><li class="off"><span class="n" aria-label="Not included">–</span><span>Premium price guides</span></li><li class="off"><span class="n" aria-label="Not included">–</span><span>Shared comp library<small>Comps you save help build it. You can turn sharing off.</small></span></li><li class="off"><span class="n" aria-label="Not included">–</span><span>Cloud backup and sync</span></li></ul>
+</article>
+    <article class="tier" id="tier-apex">
+  <h2>SetShark Apex</h2>
+  <p class="tag">Everything SetShark does.</p>
+  <p class="price" data-price="apex"><span class="amt"><span class="skel">…</span></span></p>
+  
+  <div class="cycle" data-cycle hidden></div>
+  <div class="cta" data-cta="apex"></div>
+  <ul class="feat"><li class="on"><span class="y" aria-label="Included">✓</span><span>Everything in SetShark+</span></li><li class="on"><span class="y" aria-label="Included">✓</span><span>Expanded pattern recognition tools<small>Deeper pattern reads than SetShark+.</small></span></li><li class="on"><span class="y" aria-label="Included">✓</span><span>Premium price guides<small>Card prices from TCGplayer and coin prices from Greysheet.</small></span></li><li class="on"><span class="y" aria-label="Included">✓</span><span>Shared comp library<small>Use it: prices only when 3+ users agree, kept fresh.</small></span></li><li class="on"><span class="y" aria-label="Included">✓</span><span>Cloud backup and sync across devices</span></li></ul>
+</article>
+  </div>
+  <p class="fine small muted">Prices in US dollars. Payments are handled by Stripe. Apex renews until you cancel, and you can cancel any time from your account. See the <a href="/refunds">refund policy</a> and <a href="/terms">terms</a>.</p>
+</div>
+</main>
+<footer><div class="wrap">
+  <span>© <span data-year>2026</span> SetShark. Not affiliated with or endorsed by Whatnot.</span>
+  <nav aria-label="Footer"><a href="/pricing">Pricing</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="mailto:hello@setshark.app">Contact</a></nav>
+</div></footer>
+<script type="module" src="/auth.js"></script>
+<script type="module">
+import { app, auth, ready, onUser, signinHref, friendlyError } from '/auth.js';
+import { getFirestore, collection, query, where, getDocs, getDoc, doc, onSnapshot, addDoc, setDoc, serverTimestamp }
+  from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+
+const CHROME_STORE_URL = '';   // set once the extension is published
+const APEX_LIVE = false;       // flip to true when Apex launches
+const PLUS_REGULAR_CENTS = 3900; // SetShark+ regular price; a lower Stripe price shows as a launch deal
+const PLUS_LAUNCH_CAP = 100;     // launch price for the first N buyers (config/plusLaunch {cap, sold} overrides and adds "N left")
+let launch = { cap: PLUS_LAUNCH_CAP, sold: null };
+const db = getFirestore(app);
+const $ = s => document.querySelector(s);
+const note = $('#note');
+function say(text, kind = 'info') { note.className = 'msg ' + kind; note.textContent = text; note.hidden = !text; }
+
+const qs = new URLSearchParams(location.search);
+if (qs.get('checkout') === 'cancelled') { say('Checkout cancelled. You weren’t charged.'); history.replaceState(null, '', '/pricing'); }
+
+// ---- prices from Firestore (Run Payments with Stripe: products → prices) ----
+const prices = { plus: null, apex: { month: null, year: null } };
+let apexCycle = 'month';
+const money = (amt, cur) => new Intl.NumberFormat('en-US', { style: 'currency', currency: (cur || 'usd').toUpperCase(),
+  minimumFractionDigits: amt % 100 ? 2 : 0 }).format(amt / 100);
+function tierOf(p) {
+  const t = (p.metadata && p.metadata.tier || '').toLowerCase();
+  if (t === 'plus' || t === 'apex') return t;
+  const n = (p.name || '').toLowerCase();
+  if (n.includes('apex')) return 'apex';
+  if (n.includes('setshark+') || n.includes('plus')) return 'plus';
+  return null;
+}
+async function loadPrices() {
+  const prods = await getDocs(query(collection(db, 'products'), where('active', '==', true)));
+  for (const p of prods.docs) {
+    const tier = tierOf(p.data()); if (!tier) continue;
+    const ps = await getDocs(query(collection(db, 'products', p.id, 'prices'), where('active', '==', true)));
+    for (const pr of ps.docs) {
+      const d = pr.data(), item = { id: pr.id, amount: d.unit_amount, currency: d.currency, type: d.type, interval: d.interval };
+      if (item.amount == null) continue;
+      if (tier === 'plus' && d.type === 'one_time') prices.plus = item;
+      if (tier === 'apex' && d.type === 'recurring' && (d.interval === 'month' || d.interval === 'year')) prices.apex[d.interval] = item;
+    }
+  }
+}
+function paintPrices(failed) {
+  const pp = $('[data-price="plus"] .amt'), ap = $('[data-price="apex"] .amt');
+  if (failed) { pp.innerHTML = ap.innerHTML = '<span class="skel">Coming soon</span>'; return; }
+  const pl = prices.plus;
+  const deal = pl && PLUS_REGULAR_CENTS && pl.amount < PLUS_REGULAR_CENTS;
+  pp.innerHTML = pl ? (deal ? '<s class="was">' + money(PLUS_REGULAR_CENTS, pl.currency) + '</s> ' : '') + money(pl.amount, pl.currency) + '<small>one time</small>' : '<span class="skel">Coming soon</span>';
+  const dn = $('#plusDeal'); dn.hidden = !deal; if (deal) {
+    const left = launch.sold == null ? null : Math.max(0, launch.cap - launch.sold);
+    dn.textContent = 'Launch price for the first ' + launch.cap.toLocaleString('en-US') + ' buyers' + (left != null ? ' · ' + left.toLocaleString('en-US') + ' left' : '') + '. Regular price ' + money(PLUS_REGULAR_CENTS, pl.currency) + '.';
+  }
+  const m = prices.apex.month, y = prices.apex.year;
+  if (m && y) {
+    const c = $('#tier-apex [data-cycle]'); c.hidden = false;
+    const save = Math.round(100 - (y.amount / (m.amount * 12)) * 100);
+    c.innerHTML = `<button type="button" data-c="month">Monthly</button><button type="button" data-c="year">Yearly${save > 0 ? ' · save ' + save + '%' : ''}</button>`;
+    c.querySelectorAll('button').forEach(b => b.onclick = () => { apexCycle = b.dataset.c; paint(); });
+  } else if (m || y) apexCycle = m ? 'month' : 'year';
+  if (!APEX_LIVE) { $('#tier-apex [data-cycle]').hidden = true; ap.innerHTML = '<span class="skel">Coming soon</span>'; return; }
+  const a = prices.apex[apexCycle];
+  ap.innerHTML = a ? money(a.amount, a.currency) + '<small>/ ' + a.interval + '</small>' : '<span class="skel">Coming soon</span>';
+  document.querySelectorAll('#tier-apex [data-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === apexCycle));
+}
+
+// ---- who is looking ----
+let user = null, plan = 'free', planKnown = false, pricesFailed = false;
+
+function cta(tier) { return $(`[data-cta="${tier}"]`); }
+function state(text, mine) { return `<div class="state${mine ? ' mine' : ''}">${text}</div>`; }
+function paint() {
+  paintPrices(pricesFailed);
+  // Free
+  cta('free').innerHTML = CHROME_STORE_URL
+    ? `<a class="btn ghost" href="${CHROME_STORE_URL}" rel="noopener">Add to Chrome, free</a>`
+    : state('Coming soon to the Chrome Web Store');
+  // SetShark+
+  const plus = cta('plus'), apex = cta('apex');
+  if (!user) {
+    plus.innerHTML = prices.plus ? `<a class="btn" href="${signinHref('/pricing')}">Sign in to buy</a>` : state('Coming soon');
+    if (APEX_LIVE) apex.innerHTML = prices.apex[apexCycle] ? `<a class="btn" href="${signinHref('/pricing')}">Sign in to subscribe</a>` : state('Coming soon');
+    else waitlist(apex);
+    return;
+  }
+  if (!planKnown) { plus.innerHTML = apex.innerHTML = state('…'); return; }
+  if (plan === 'apex') {
+    plus.innerHTML = state('Included in your Apex plan');
+    apex.innerHTML = state('You’re on Apex', true) + '<a class="sub" href="/account">Manage in your account</a>';
+    return;
+  }
+  if (plan === 'plus') {
+    plus.innerHTML = state('You own SetShark+', true);
+  } else {
+    plus.innerHTML = prices.plus ? '<button type="button" data-buy="plus">Get SetShark+</button>' : state('Coming soon');
+  }
+  const a = prices.apex[apexCycle];
+  if (APEX_LIVE) apex.innerHTML = a ? `<button type="button" data-buy="apex">${plan === 'plus' ? 'Upgrade to Apex' : 'Get Apex'}</button>` : state('Coming soon');
+  else waitlist(apex);
+  document.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => checkout(b));
+}
+
+// ---- Apex waitlist (until Apex opens) ----
+const WL_KEY = 'ss_apex_waitlist';
+let wlOpen = false;
+function wlJoined() { try { return localStorage.getItem(WL_KEY); } catch { return null; } }
+function waitlist(box) {
+  if (wlJoined()) { box.innerHTML = state('You’re on the waitlist', true) + '<span class="sub muted">We’ll email you when Apex opens.</span>'; return; }
+  if (!wlOpen) {
+    box.innerHTML = '<button type="button" id="wlBtn">Join the waitlist</button><span class="sub muted">Be first in when Apex opens.</span>';
+    $('#wlBtn').onclick = () => { wlOpen = true; waitlist(box); $('#wlEmail').focus(); };
+    return;
+  }
+  const pre = user && user.email ? user.email : ($('#wlEmail') ? $('#wlEmail').value : '');
+  box.innerHTML = `<form id="wlForm" class="wl" novalidate>
+      <label for="wlEmail" class="small" style="margin:0 0 6px">Email for the Apex waitlist</label>
+      <input id="wlEmail" type="email" autocomplete="email" required value="${pre.replace(/"/g, '&quot;')}">
+      <button type="submit" style="margin-top:8px">Join the waitlist</button>
+      <span class="sub muted">Only used to tell you when Apex opens. <a href="/privacy#waitlist">Privacy</a></span>
+    </form>`;
+  $('#wlForm').onsubmit = async ev => {
+    ev.preventDefault();
+    const email = $('#wlEmail').value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) { say('Enter a valid email address.', 'err'); return; }
+    const btn = $('#wlForm button'); btn.disabled = true; btn.textContent = 'Joining…'; say('');
+    try {
+      await setDoc(doc(db, 'apexWaitlist', email), { email, uid: user ? user.uid : null, joinedAt: serverTimestamp(), source: 'pricing' });
+    } catch (e) {
+      // Already on the list (create-only rule refuses a second write) counts as success.
+      if (e.code !== 'permission-denied') { btn.disabled = false; btn.textContent = 'Join the waitlist'; say('Couldn’t join right now. Email hello@setshark.app with “Apex waitlist” and we’ll add you.', 'err'); return; }
+    }
+    try { localStorage.setItem(WL_KEY, '1'); } catch {}
+    waitlist(box);
+  };
+}
+
+async function checkout(btn) {
+  const tier = btn.dataset.buy;
+  const price = tier === 'plus' ? prices.plus : prices.apex[apexCycle];
+  if (!user || !price) return;
+  const all = document.querySelectorAll('[data-buy]'); all.forEach(b => b.disabled = true);
+  const label = btn.textContent; btn.textContent = 'Opening checkout…'; say('');
+  const reset = () => { all.forEach(b => b.disabled = false); btn.textContent = label; };
+  try {
+    const ref = await addDoc(collection(db, 'customers', user.uid, 'checkout_sessions'), {
+      price: price.id,
+      mode: tier === 'plus' ? 'payment' : 'subscription',
+      success_url: 'https://setshark.app/account?checkout=success',
+      cancel_url: 'https://setshark.app/pricing?checkout=cancelled',
+      allow_promotion_codes: true
+    });
+    const timer = setTimeout(() => { stop(); reset(); say('Checkout is taking too long to open. Try again in a moment.', 'err'); }, 30000);
+    const stop = onSnapshot(ref, snap => {
+      const d = snap.data() || {};
+      if (d.error) { clearTimeout(timer); stop(); reset(); say(d.error.message || 'Checkout couldn’t start. Try again.', 'err'); }
+      else if (d.url) { clearTimeout(timer); stop(); location.assign(d.url); }
+    }, e => { clearTimeout(timer); reset(); say(friendlyError(e), 'err'); });
+  } catch (e) { reset(); say(friendlyError(e), 'err'); }
+}
+
+let stopPlan = null;
+onUser(u => {
+  user = u; planKnown = false; plan = 'free';
+  if (stopPlan) { stopPlan(); stopPlan = null; }
+  if (u) stopPlan = onSnapshot(doc(db, 'users', u.uid), s => {
+    const p = s.exists() ? s.data().plan : null;
+    plan = p === 'apex' || p === 'plus' ? p : 'free'; planKnown = true; paint();
+  }, () => { planKnown = true; paint(); });
+  paint();
+});
+
+document.querySelectorAll('[data-soon]').forEach(n => n.hidden = APEX_LIVE);
+paint();
+try { await loadPrices(); } catch (e) { pricesFailed = true; console.warn('prices', e); }
+try { const c = await getDoc(doc(db, 'config', 'plusLaunch')); if (c.exists()) { const d = c.data(); if (d.cap > 0) launch.cap = d.cap; if (typeof d.sold === 'number') launch.sold = d.sold; } } catch {}
+paint();
+</script>
+</body>
+</html>

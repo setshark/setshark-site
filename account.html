@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your account · SetShark</title>
+<meta name="description" content="Manage your SetShark account.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<script src="/consent.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TC5J622N6D"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#14B8A6" fill-opacity=".12"/><path d="M12 104 C14 62 44 18 104 10 C80 26 66 52 76 78 C80 90 92 100 108 104 Z" fill="#14B8A6"/></svg>SetShark</a>
+  <nav aria-label="Main"><a href="/pricing">Pricing</a><a class="acct" data-acct href="/signin">Sign in</a></nav>
+</div></header>
+<main>
+<style>
+.grid{display:grid;gap:18px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;margin:0}
+.kv dt{color:var(--sub);font-size:15px}.kv dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.panel h2{margin:0 0 12px;font-size:19px}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:2px}
+.badge.ok{background:light-dark(#E6F7F4,#0E2E2B);color:var(--good)}.badge.warn{background:light-dark(#FEF6E7,#3A2A0A);color:light-dark(#9A5B00,#FCD34D)}
+.plan{font-family:"Space Grotesk",Inter,sans-serif;font-size:26px;font-weight:700;margin:0 0 4px}
+.switch{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:600;margin:0}
+.switch input{appearance:none;width:46px;height:26px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;transition:background .15s}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.switch input:checked{background:var(--teal)}.switch input:checked::after{left:23px}
+.switch input:disabled{opacity:.6;cursor:default}
+.shared ul{margin:8px 0 12px}
+.shareRow{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.shareRow>.switch:first-child{font-weight:600;cursor:default}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+dialog#apexOff{border:0;border-radius:14px;padding:22px;max-width:400px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);box-shadow:0 16px 40px rgba(15,27,51,.35)}
+dialog#apexOff::backdrop{background:rgba(15,27,51,.55)}
+dialog#apexOff .dt{font-weight:700;font-size:18px;margin:0 0 10px}
+.confirm{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;background:var(--bg)}
+@media(max-width:560px){.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}}
+</style>
+<div class="wrap narrow">
+  <h1>Your account</h1>
+  <p class="lede" id="lede">Loading…</p>
+  <div id="note" class="msg" role="status" hidden></div>
+
+  <div class="grid" id="main" hidden>
+    <section class="panel">
+      <h2>Sign-in</h2>
+      <dl class="kv">
+        <dt>Email</dt><dd><span id="email"></span><span id="vbadge"></span></dd>
+        <dt>Signs in with</dt><dd id="method"></dd>
+      </dl>
+      <p class="small" id="verifyRow" hidden style="margin:12px 0 0"><button type="button" class="link" id="resend">Resend the verification email</button> <span class="muted">Saving comps in the extension needs a verified email.</span></p>
+    </section>
+
+    <section class="panel">
+      <h2>Plan</h2>
+      <p class="plan" id="plan">…</p>
+      <p class="muted small" id="planNote" style="margin:0 0 14px"></p>
+      <div class="row" id="planActions"></div>
+    </section>
+
+    <section class="panel shared">
+      <h2>Shared comps and names</h2>
+      <p style="margin:0 0 6px">SetShark shares two things from the extension to build the comp library:</p>
+      <ul>
+        <li><b>Comps you save:</b> item, value, source, date, category.</li>
+        <li><b>Names you confirm:</b> the cleaned-up name and the item it matches.</li>
+      </ul>
+      <p class="small muted" style="margin:0 0 14px">Both are stored under an anonymous ID. Never shared: buyer names, seller names, Whatnot listing or set IDs, or anything personal. <a href="/privacy#shared">More in the privacy policy</a>.</p>
+      <div id="shareCtl"></div>
+      <div class="row" style="margin-top:16px"><button type="button" class="ghost" id="delShared">Delete my shared data</button></div>
+      <div class="confirm" id="delSharedBox" hidden>
+        <p style="margin:0 0 10px">This removes every comp and confirmed name you’ve shared. Prices other users agreed on may change. It can’t be undone. If sharing is still on, new comps you save will be shared again.</p>
+        <div class="row"><button type="button" class="danger" id="delSharedYes">Delete shared data</button><button type="button" class="ghost" data-cancel>Cancel</button></div>
+      </div>
+    </section>
+
+    <dialog id="apexOff" aria-labelledby="apexOffT">
+      <p id="apexOffT" class="dt">Turn off sharing?</p>
+      <p style="margin:0 0 8px">You’ll keep premium price guides and cloud backup, but lose the comp library and names learned from other users.</p>
+      <p class="small muted" style="margin:0 0 16px">What you’ve already shared stays until it expires, unless you delete it with “Delete my shared data”.</p>
+      <div class="row"><button type="button" id="apexKeep" style="flex:1">Keep sharing</button><button type="button" class="danger" id="apexOffYes" style="flex:1">Turn off</button></div>
+    </dialog>
+
+    <section class="panel">
+      <h2>Account</h2>
+      <div class="row"><button type="button" class="ghost" id="out">Sign out</button><button type="button" class="danger" id="delAcct">Delete account</button></div>
+      <div class="confirm" id="delAcctBox" hidden>
+        <p style="margin:0 0 10px"><b>Delete your SetShark account?</b> This deletes your sign-in, your shared comps and names, and your billing record with our payment processor. An Apex subscription is cancelled. A SetShark+ purchase can’t be restored to a new account. It can’t be undone.</p>
+        <div id="reauth" hidden>
+          <label for="rpw">For your security, enter your password</label>
+          <input id="rpw" type="password" autocomplete="current-password">
+        </div>
+        <div class="row" style="margin-top:12px"><button type="button" class="danger" id="delAcctYes">Delete my account</button><button type="button" class="ghost" data-cancel>Cancel</button></div>
+      </div>
+    </section>
+  </div>
+</div>
+</main>
+<footer><div class="wrap">
+  <span>© <span data-year>2026</span> SetShark. Not affiliated with or endorsed by Whatnot.</span>
+  <nav aria-label="Footer"><a href="/pricing">Pricing</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="mailto:hello@setshark.app">Contact</a></nav>
+</div></footer>
+<script type="module" src="/auth.js"></script>
+<script type="module">
+import { app, auth, ready, onUser, signinHref, providerLabel, friendlyError } from '/auth.js';
+import { signOut, sendEmailVerification, reauthenticateWithPopup, reauthenticateWithCredential, EmailAuthProvider, GoogleAuthProvider }
+  from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import { getFirestore, doc, onSnapshot, setDoc, serverTimestamp }
+  from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+import { getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js';
+
+const db = getFirestore(app), fns = getFunctions(app);
+const $ = id => document.getElementById(id);
+const DISCLOSURE_VERSION = 2;
+const PLAN = { free: 'SetShark (free)', plus: 'SetShark+', apex: 'SetShark Apex' };
+let user = null, plan = 'free', userDoc = {};
+
+function say(text, kind = 'ok') { const n = $('note'); n.className = 'msg ' + kind; n.textContent = text; n.hidden = !text; if (text) n.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+
+const qs = new URLSearchParams(location.search);
+const fromCheckout = qs.get('checkout') === 'success';
+
+const first = await ready;
+if (!first) location.replace(signinHref('/account' + (fromCheckout ? '?checkout=success' : '')));
+
+onUser(u => {
+  if (!u) { if (first) location.replace('/'); return; }
+  user = u;
+  $('lede').textContent = 'Signed in as ' + u.email + '.';
+  $('email').textContent = u.email;
+  const pw = u.providerData.some(p => p.providerId === 'password');
+  $('vbadge').innerHTML = pw ? (u.emailVerified ? '<span class="badge ok">Verified</span>' : '<span class="badge warn">Not verified</span>') : '';
+  $('verifyRow').hidden = !(pw && !u.emailVerified);
+  $('method').textContent = u.providerData.map(p => providerLabel(p.providerId)).join(', ') || '—';
+  $('main').hidden = false;
+});
+
+if (first) {
+  onSnapshot(doc(db, 'users', first.uid), s => {
+    userDoc = s.exists() ? s.data() : {};
+    plan = userDoc.plan === 'apex' || userDoc.plan === 'plus' ? userDoc.plan : 'free';
+    paintPlan(); paintSharing();
+  }, e => { say(friendlyError(e), 'err'); paintPlan(); paintSharing(); });
+}
+
+function paintPlan() {
+  $('plan').textContent = PLAN[plan];
+  const acts = $('planActions');
+  if (plan === 'apex') {
+    $('planNote').textContent = 'Your subscription renews until you cancel. Change your card, see invoices or cancel in the billing portal.';
+    acts.innerHTML = '<button type="button" id="portal">Manage subscription</button>';
+    $('portal').onclick = openPortal;
+  } else if (plan === 'plus') {
+    $('planNote').textContent = 'You own SetShark+. Apex, with expanded pattern tools, premium price guides and the shared comp library, is coming soon.';
+    acts.innerHTML = '<a class="btn ghost" href="/pricing">See plans</a>';
+  } else {
+    $('planNote').textContent = 'Unlock the pattern tools and Auto-comp with SetShark+. Apex is coming soon.';
+    acts.innerHTML = '<a class="btn" href="/pricing">See plans</a>';
+  }
+}
+
+async function openPortal() {
+  const b = $('portal'); b.disabled = true; b.textContent = 'Opening…';
+  try {
+    const { data } = await httpsCallable(fns, 'createPortalLink')({ returnUrl: location.origin + '/account' });
+    location.assign(data.url);
+  } catch (e) { say(friendlyError(e), 'err'); b.disabled = false; b.textContent = 'Manage subscription'; }
+}
+
+const SHARE_NOTE = {
+  plus: 'Share to receive. Turning this off also turns off names learned from other users.',
+  apex: 'Share to receive. Turning this off also turns off the comp library, learned names and expanded pattern tools.'
+};
+function paintSharing() {
+  const box = $('shareCtl');
+  const cs = userDoc.compSharing || {};
+  if (plan === 'plus' || plan === 'apex') {
+    const on = cs.enabled !== false;
+    box.innerHTML = `<div class="shareRow"><label class="switch" for="shareSw"><span>Share comps and confirmed names</span></label>
+        <label class="switch"><input type="checkbox" role="switch" id="shareSw" ${on ? 'checked' : ''} aria-describedby="shareNote"><span class="sr" id="shareLbl">${on ? 'On' : 'Off'}</span></label></div>
+      <p class="small muted" id="shareNote" style="margin:8px 0 0">${SHARE_NOTE[plan]}</p>`;
+    $('shareSw').onchange = async e => {
+      const want = e.target.checked;
+      if (!want && plan === 'apex') {
+        e.target.checked = true;                       // stays on until confirmed
+        const ok = await confirmApexOff();
+        if (!ok) return;
+        e.target.checked = false;
+      }
+      await saveSharing(e.target, want, cs);
+    };
+  } else {
+    box.innerHTML = '<div class="shareRow"><span class="switch"><span>Share comps and confirmed names</span></span><label class="switch"><input type="checkbox" role="switch" checked disabled aria-describedby="shareNote"></label></div><p class="small muted" id="shareNote" style="margin:8px 0 0">Required for the free plan.</p>';
+  }
+}
+
+async function saveSharing(sw, want, cs) {
+  sw.disabled = true;
+  try {
+    await setDoc(doc(db, 'users', user.uid), { compSharing: {
+      enabled: want, disclosureVersion: cs.disclosureVersion || DISCLOSURE_VERSION, updatedAt: serverTimestamp() } }, { merge: true });
+    say(want ? 'Sharing is on.' : 'Sharing is off. New comps and names stay on your computer.');
+    try { await user.getIdToken(true); } catch {}
+  } catch (err) { sw.checked = !want; say(friendlyError(err), 'err'); }
+  sw.disabled = false;
+}
+
+function confirmApexOff() {
+  const d = $('apexOff');
+  return new Promise(res => {
+    const done = v => { d.close(); res(v); };
+    $('apexKeep').onclick = () => done(false);
+    $('apexOffYes').onclick = () => done(true);
+    d.oncancel = e => { e.preventDefault(); done(false); };
+    d.showModal(); $('apexKeep').focus();
+  });
+}
+
+$('resend').onclick = async () => {
+  try { await sendEmailVerification(user, { url: location.origin + '/account' }); say('Verification email sent to ' + user.email + '.'); }
+  catch (e) { say(friendlyError(e), 'err'); }
+};
+
+// Shared-data delete
+document.querySelectorAll('[data-cancel]').forEach(b => b.onclick = () => { b.closest('.confirm').hidden = true; });
+$('delShared').onclick = () => { $('delSharedBox').hidden = false; };
+$('delSharedYes').onclick = async () => {
+  const b = $('delSharedYes'); b.disabled = true; b.textContent = 'Deleting…';
+  try {
+    const { data } = await httpsCallable(fns, 'deleteMySharedData')();
+    const n = data && (data.comps != null || data.aliases != null)
+      ? ` (${data.comps || 0} comp${data.comps === 1 ? '' : 's'}, ${data.aliases || 0} name${data.aliases === 1 ? '' : 's'})` : '';
+    say('Your shared data is deleted' + n + '.'); $('delSharedBox').hidden = true;
+  } catch (e) { say(friendlyError(e), 'err'); }
+  b.disabled = false; b.textContent = 'Delete shared data';
+};
+
+// Account delete (re-authenticates if Firebase asks for a recent sign-in)
+$('delAcct').onclick = () => { $('delAcctBox').hidden = false; };
+$('delAcctYes').onclick = async () => {
+  const b = $('delAcctYes'); b.disabled = true; b.textContent = 'Deleting…';
+  const isPw = user.providerData.some(p => p.providerId === 'password');
+  const isG = user.providerData.some(p => p.providerId === 'google.com');
+  try {
+    if (!$('reauth').hidden && $('rpw').value) await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, $('rpw').value));
+    await user.delete();
+    location.replace('/?account=deleted');
+    return;
+  } catch (e) {
+    if (e.code === 'auth/requires-recent-login') {
+      if (isG && !isPw) {
+        try { await reauthenticateWithPopup(user, new GoogleAuthProvider()); await user.delete(); location.replace('/?account=deleted'); return; }
+        catch (e2) { say(friendlyError(e2), 'err'); }
+      } else { $('reauth').hidden = false; $('rpw').focus(); say('For your security, enter your password and press Delete again.', 'info'); }
+    } else say(friendlyError(e), 'err');
+  }
+  b.disabled = false; b.textContent = 'Delete my account';
+};
+
+$('out').onclick = async () => { await signOut(auth); location.replace('/'); };
+
+// Back from Stripe Checkout
+if (first && fromCheckout) {
+  history.replaceState(null, '', '/account');
+  say('Confirming your payment…', 'info');
+  try {
+    await httpsCallable(fns, 'refreshMyPlan')();
+    await first.getIdToken(true);
+    say('Payment received. Thanks! Your plan is updated here and in the extension (it may take a minute there).');
+  } catch (e) {
+    say('Payment received by Stripe. Your plan can take a minute to update. Refresh this page shortly, or email hello@setshark.app if it doesn’t change.', 'info');
+  }
+}
+</script>
+</body>
+</html>

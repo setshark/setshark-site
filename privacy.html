@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy · SetShark</title>
-<meta name="description" content="How the SetShark website handles your data: visit counts through Google Analytics, no ads, nothing sold.">
+<meta name="description" content="How SetShark handles your data: visit counts, accounts, payments through Stripe, and the comps and names the extension shares. No ads, nothing sold.">
 <link rel="canonical" href="https://setshark.app/privacy">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
@@ -14,88 +14,104 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--navy:#0F1B33;--teal:#14B8A6;--tealTxt:light-dark(#0E7C70,#5EEAD4);
---bg:light-dark(#FFFFFF,#0A1222);--ink:light-dark(#0F1B33,#F1F5F9);--sub:light-dark(#475569,#94A3B8);--line:light-dark(#E2E8F0,#1E293B)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,sans-serif}
-header{background:var(--navy);padding:18px 0}
-.wrap{max-width:720px;margin:0 auto;padding:0 22px}
-.brand{display:inline-flex;align-items:center;gap:10px;color:#F1F5F9;text-decoration:none;font:700 22px "Space Grotesk",Inter,sans-serif}
-.brand svg{width:32px;height:32px}
-main{padding:44px 0 64px}
-h1,h2{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.01em;line-height:1.15}
-h1{font-size:clamp(30px,5vw,40px);margin:0 0 6px}
-h2{font-size:21px;margin:34px 0 8px}
-.date{color:var(--sub);margin:0 0 26px}
-p,li{color:var(--ink)}ul{padding-left:22px}li{margin:4px 0}
-a{color:var(--tealTxt)}
-.box{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
-.box b{display:block;margin-bottom:6px}
-button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:8px 16px;cursor:pointer;background:var(--teal);color:#0A1222}
-#cstate{color:var(--sub);margin-left:10px}
-footer{border-top:1px solid var(--line);padding:22px 0;color:var(--sub);font-size:14px}
-footer a{color:inherit}
-</style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#14B8A6" fill-opacity=".12"/><path d="M12 104 C14 62 44 18 104 10 C80 26 66 52 76 78 C80 90 92 100 108 104 Z" fill="#14B8A6"/></svg>SetShark</a></div></header>
-<main class="wrap">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#14B8A6" fill-opacity=".12"/><path d="M12 104 C14 62 44 18 104 10 C80 26 66 52 76 78 C80 90 92 100 108 104 Z" fill="#14B8A6"/></svg>SetShark</a>
+  <nav aria-label="Main"><a href="/pricing">Pricing</a><a class="acct" data-acct href="/signin">Sign in</a></nav>
+</div></header>
+<main>
+<div class="wrap narrow">
 <h1>Privacy</h1>
-<p class="date">Last updated December 6, 2026</p>
+<p class="date">Last updated December 7, 2026</p>
 
-<p>This page explains what happens to your data when you visit setshark.app. The short version: we count visits so we know what's working. We don't run ads, and we don't sell or share your data with advertisers.</p>
+<p>This page explains what SetShark collects on setshark.app and in the SetShark extension, and what happens to it. The short version: we count visits so we know what’s working, we keep what we need to run your account and payments, and the extension shares comp prices and confirmed item names, never anything personal. We don’t run ads, and we don’t sell your data.</p>
 
-<h2>What we collect</h2>
-<p>We use Google Analytics (through Google Firebase) to see how people use this site. When it's on, it records:</p>
+<h2>Visiting the website</h2>
+<p>We use Google Analytics (through Google Firebase) to see how people use this site. When it’s on, it records:</p>
 <ul>
 <li>which pages you view and how long you stay</li>
 <li>the site or search that sent you here</li>
 <li>your device type, browser, screen size and language</li>
 <li>your approximate location (country and city, worked out from your IP address)</li>
 </ul>
-<p>Google Analytics stores a random ID in cookies (named <code>_ga</code> and <code>_ga_…</code>) so it can tell a returning visitor from a new one. It doesn't give us your name, email or full IP address, and we don't try to identify you.</p>
-<p>We don't collect anything else on this site. There are no forms, no accounts and no ad trackers.</p>
+<p>Google Analytics stores a random ID in cookies (named <code>_ga</code> and <code>_ga_…</code>) so it can tell a returning visitor from a new one. It doesn’t give us your name, email or full IP address. Analytics isn’t used on the pages that handle sign-in links.</p>
 
-<h2>Your choice</h2>
-<p>If you're visiting from the EU, the UK or nearby, analytics stays off until you agree to it in the banner. Everywhere else, it's on by default and you can turn it off here at any time.</p>
-<div class="box"><b>Analytics on this browser</b><button type="button" id="ctoggle">…</button><span id="cstate"></span></div>
-<p>Your choice is saved in this browser only. You can also block cookies in your browser settings or install Google's <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Analytics opt-out add-on</a>.</p>
+<h2>Your choice about analytics</h2>
+<p>If you’re visiting from the EU, the UK or nearby, analytics stays off until you agree to it in the banner. Everywhere else, it’s on by default and you can turn it off here at any time.</p>
+<div class="panel" style="margin:14px 0"><b style="display:block;margin-bottom:8px">Analytics on this browser</b><div class="row"><button type="button" id="ctoggle">…</button><span id="cstate" class="muted"></span></div></div>
+<p>Your choice is saved in this browser only. You can also block cookies in your browser settings or install Google’s <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Analytics opt-out add-on</a>.</p>
 
-<h2>Other services this site uses</h2>
+<h2>Your account</h2>
+<p>SetShark accounts use Firebase Authentication, run by Google. When you create an account we keep:</p>
 <ul>
-<li><b>GitHub Pages</b> hosts the site. Like any web host, GitHub briefly receives your IP address to deliver the page.</li>
-<li><b>Google Fonts</b> supplies the typefaces, so your browser fetches them from Google's servers.</li>
-<li><b>Google Analytics (Firebase)</b>, as described above. Google processes this data in the United States.</li>
+<li>your email address, and whether you’ve verified it</li>
+<li>how you sign in (Google or email and password). With Google, we receive your name and profile picture from Google but don’t use them. Passwords are handled by Firebase; we never see them.</li>
+<li>your plan (free, SetShark+ or Apex) and your sharing setting</li>
 </ul>
+<p>Signing in keeps a session in your browser and in the extension so you stay signed in.</p>
+
+<h2>Payments</h2>
+<p>Payments are handled by Stripe. When you buy SetShark+ or subscribe to Apex, you enter your card details on Stripe’s checkout page. We never see or store your full card number. Stripe gives us your email, what you bought, whether the payment went through, and your subscription status, so we can unlock your plan. Stripe also uses payment data to prevent fraud, under <a href="https://stripe.com/privacy" rel="noopener">its own privacy policy</a>.</p>
+
+<h2 id="shared">What the extension shares</h2>
+<p>The SetShark extension keeps your sets, pulls and patterns on your computer. To build the shared comp library, it shares two things:</p>
+<ul>
+<li><b>Comps you save:</b> item, value, source, date, category.</li>
+<li><b>Names you confirm:</b> the cleaned-up name and the item it matches.</li>
+</ul>
+<p>Both are stored under an anonymous ID.</p>
+<p><b>Never shared:</b> buyer names, seller names, Whatnot listing or set IDs, or anything personal.</p>
+<p>Sharing is required on the free plan. On SetShark+ and Apex you can turn it off from <a href="/account">your account</a>. Sharing works both ways: turning it off also stops data from other users coming back to you, so you lose names learned from other users and, on Apex, the comp library and expanded pattern tools. Apex keeps premium price guides and cloud backup. You can delete what you’ve shared at any time from <a href="/account">your account</a>.</p>
+<p>The anonymous ID is made from your account with a one-way code, so the library never stores who you are. We use it only to count how many different people agree on a price and to stop one account flooding the library. A price shows in the library only when at least 3 people agree on it. Shared comps expire on their own after 30 to 90 days, depending on the kind of item. Only Apex subscribers with sharing on can look up library prices.</p>
+
+<h2 id="waitlist">Apex waitlist</h2>
+<p>If you join the Apex waitlist, we keep the email you give us (and your account ID if you’re signed in) and use it only to tell you when Apex opens. Email <a href="mailto:hello@setshark.app">hello@setshark.app</a> to be taken off the list.</p>
+
+<h2>Other services we use</h2>
+<ul>
+<li><b>GitHub Pages</b> hosts this site. Like any web host, GitHub briefly receives your IP address to deliver the page.</li>
+<li><b>Google Fonts</b> supplies the typefaces, so your browser fetches them from Google’s servers.</li>
+<li><b>Google Firebase</b> runs accounts, the database and our server code, and Google Analytics, as described above.</li>
+<li><b>Stripe</b> processes payments.</li>
+</ul>
+<p>These providers may process data in the United States.</p>
 
 <h2>How long we keep it</h2>
-<p>Google Analytics keeps the detailed visit data for up to 14 months, then deletes it. We only look at totals and trends.</p>
+<ul>
+<li><b>Analytics:</b> up to 14 months, then Google deletes it.</li>
+<li><b>Account:</b> until you delete it.</li>
+<li><b>Shared comps:</b> 30 to 90 days, then they expire, or sooner if you delete them.</li>
+<li><b>Confirmed names:</b> until you delete them or your account. Names that many people agree on may be built into the extension’s dictionary, without any ID attached.</li>
+<li><b>Payment records:</b> Stripe keeps these as long as tax and accounting law requires, even after you delete your account.</li>
+</ul>
 
 <h2>Sharing</h2>
-<p>We don't sell your data or share it with anyone for advertising. Google handles the analytics data on our behalf, and we've turned off the optional settings that let Google use it for its own products.</p>
+<p>We don’t sell your data or share it with anyone for advertising. The service providers above handle data on our behalf. We’ve turned off the optional settings that let Google use analytics data for its own products. We may disclose data if the law requires it.</p>
 
 <h2>Your rights</h2>
-<p>Depending on where you live (for example under the GDPR in the EU and UK, or under California law), you may have the right to see, correct or delete data about you, and to object to how it's used. Because we don't know who you are, the simplest step is to turn analytics off above. For anything else, email <a href="mailto:hello@setshark.app">hello@setshark.app</a> and we'll help. If you're in the EU or UK, you can also complain to your local data protection authority.</p>
+<p>Depending on where you live (for example under the GDPR in the EU and UK, or under California law), you may have the right to see, correct or delete data about you, and to object to how it’s used. You can do most of this yourself: delete your shared data or your whole account from <a href="/account">your account</a>, and turn analytics off above. For anything else, email <a href="mailto:hello@setshark.app">hello@setshark.app</a> and we’ll help. If you’re in the EU or UK, you can also complain to your local data protection authority.</p>
 
 <h2>Children</h2>
-<p>This site isn't meant for children under 13, and we don't knowingly collect data from them.</p>
-
-<h2>The SetShark extension</h2>
-<p>This page covers the website. The SetShark browser extension has its own privacy notice, which we'll publish before its public release.</p>
+<p>SetShark isn’t meant for anyone under 18, and we don’t knowingly collect data from children.</p>
 
 <h2>Changes</h2>
-<p>If we change how we handle data, we'll update this page and the date at the top.</p>
+<p>If we change how we handle data, we’ll update this page and the date at the top. If the extension starts sharing anything new, it will show you what and ask again before sharing it.</p>
 
 <h2>Contact</h2>
 <p>Questions about this page? Email <a href="mailto:hello@setshark.app">hello@setshark.app</a>.</p>
+</div>
 </main>
-<footer><div class="wrap">© <span id="yr">2026</span> SetShark. Not affiliated with or endorsed by Whatnot. · <a href="/">Home</a></div></footer>
+<footer><div class="wrap">
+  <span>© <span data-year>2026</span> SetShark. Not affiliated with or endorsed by Whatnot.</span>
+  <nav aria-label="Footer"><a href="/pricing">Pricing</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="mailto:hello@setshark.app">Contact</a></nav>
+</div></footer>
+<script type="module" src="/auth.js"></script>
 <script>
 (function(){var b=document.getElementById('ctoggle'),s=document.getElementById('cstate');
 function draw(){var on=window.ssConsent&&ssConsent.on;b.textContent=on?'Turn analytics off':'Turn analytics on';s.textContent=on?'Analytics is on.':'Analytics is off.'}
-b.onclick=function(){ssConsent.set(ssConsent.on?'no':'yes');draw()};draw();
-var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear()})();
+b.onclick=function(){ssConsent.set(ssConsent.on?'no':'yes');var c=document.getElementById('cc');if(c)c.remove();draw()};draw()})();
 </script>
 </body>
 </html>
