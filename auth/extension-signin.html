@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>SetShark sign-in</title>
+<!-- Loaded in an iframe by the SetShark extension's offscreen document (Firebase's Manifest V3 method:
+     https://firebase.google.com/docs/auth/web/chrome-extension). No analytics, no banner. -->
+</head>
+<body>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import { initializeAuth, inMemoryPersistence, browserPopupRedirectResolver, GoogleAuthProvider, signInWithPopup }
+  from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+
+// Only these extensions may use this page. Empty = any chrome-extension:// origin
+// (fine while the ID isn't pinned; add the store ID once manifest.json has a fixed "key").
+const ALLOWED_EXTENSION_IDS = [];
+
+const PARENT = (document.location.ancestorOrigins && document.location.ancestorOrigins[0]) || '';
+const allowed = PARENT.startsWith('chrome-extension://') &&
+  (!ALLOWED_EXTENSION_IDS.length || ALLOWED_EXTENSION_IDS.includes(PARENT.slice('chrome-extension://'.length)));
+
+const app = initializeApp({
+  apiKey: 'AIzaSyB7PYzNW1opjbjbysp63AbkjW_bjiQzKJQ',
+  authDomain: 'setshark-7c145.firebaseapp.com',
+  projectId: 'setshark-7c145',
+  appId: '1:788779450444:web:c25a20890089cdef34b4e9'
+}, 'extension-signin');
+// In memory only: this page never keeps a session on setshark.app.
+const auth = initializeAuth(app, { persistence: inMemoryPersistence, popupRedirectResolver: browserPopupRedirectResolver });
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({ prompt: 'select_account' });
+
+function reply(payload) {
+  if (allowed) window.parent.postMessage(JSON.stringify(payload), PARENT);
+}
+
+window.addEventListener('message', async ({ data, origin }) => {
+  if (!allowed || origin !== PARENT) return;
+  let msg = data;
+  if (typeof msg === 'string') { try { msg = JSON.parse(msg); } catch { return; } }
+  if (!msg || !msg.initAuth) return;
+  try {
+    const result = await signInWithPopup(auth, provider);
+    const cred = GoogleAuthProvider.credentialFromResult(result);
+    reply({
+      user: result.user.toJSON(),
+      // The extension signs in to its own Auth instance with signInWithCredential(GoogleAuthProvider.credential(idToken, accessToken)).
+      credential: cred ? { providerId: cred.providerId, idToken: cred.idToken || null, accessToken: cred.accessToken || null } : null
+    });
+  } catch (e) {
+    reply({ error: { code: e.code || 'unknown', message: e.message || String(e) } });
+  } finally {
+    auth.signOut().catch(() => {});
+  }
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account link · SetShark</title>
+<meta name="description" content="Verify your email or reset your SetShark password.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#14B8A6" fill-opacity=".12"/><path d="M12 104 C14 62 44 18 104 10 C80 26 66 52 76 78 C80 90 92 100 108 104 Z" fill="#14B8A6"/></svg>SetShark</a>
+  <nav aria-label="Main"><a href="/pricing">Pricing</a><a class="acct" data-acct href="/signin">Sign in</a></nav>
+</div></header>
+<main>
+<div class="wrap thin">
+  <section id="vWork"><h1>One moment…</h1><p class="lede">Checking your link.</p></section>
+
+  <section id="vDone" hidden>
+    <h1 id="dTitle">Done</h1>
+    <p class="lede" id="dText"></p>
+    <a class="btn" id="dNext" href="/account">Continue</a>
+  </section>
+
+  <section id="vReset" hidden>
+    <h1>Choose a new password</h1>
+    <p class="lede">For <b id="rEmail"></b>.</p>
+    <form class="panel" id="fReset" novalidate>
+      <label for="npw">New password</label>
+      <input id="npw" type="password" autocomplete="new-password" minlength="8" required>
+      <p class="small muted">At least 8 characters.</p>
+      <div id="rerr" class="msg err" role="alert" hidden></div>
+      <p style="margin:14px 0 0"><button type="submit" class="full" id="rBtn">Save password</button></p>
+    </form>
+  </section>
+
+  <section id="vErr" hidden>
+    <h1>This link didn’t work</h1>
+    <p class="lede" id="eText"></p>
+    <div class="row"><a class="btn" href="/signin">Go to sign in</a><a class="btn ghost" href="mailto:hello@setshark.app">Contact us</a></div>
+  </section>
+</div>
+</main>
+<footer><div class="wrap">
+  <span>© <span data-year>2026</span> SetShark. Not affiliated with or endorsed by Whatnot.</span>
+  <nav aria-label="Footer"><a href="/pricing">Pricing</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="mailto:hello@setshark.app">Contact</a></nav>
+</div></footer>
+<script type="module" src="/auth.js"></script>
+<script type="module">
+import { auth, safeNext, friendlyError } from '/auth.js';
+import { applyActionCode, checkActionCode, verifyPasswordResetCode, confirmPasswordReset, signInWithEmailAndPassword }
+  from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+
+const $ = id => document.getElementById(id);
+const q = new URLSearchParams(location.search);
+const mode = q.get('mode'), code = q.get('oobCode');
+// Keep the one-time code out of the address bar and history once read.
+history.replaceState(null, '', '/auth/action');
+
+function cont(raw, fallback) {
+  if (!raw) return fallback;
+  try { const u = new URL(raw); return u.origin === location.origin ? safeNext(u.pathname + u.search, fallback) : fallback; }
+  catch { return fallback; }
+}
+const next = cont(q.get('continueUrl'), '/account');
+const views = ['vWork','vDone','vReset','vErr'];
+const show = v => views.forEach(x => $(x).hidden = x !== v);
+function done(title, text, href, label) { $('dTitle').textContent = title; $('dText').textContent = text; $('dNext').href = href; $('dNext').textContent = label || 'Continue'; show('vDone'); }
+function fail(e) { $('eText').textContent = typeof e === 'string' ? e : friendlyError(e); show('vErr'); }
+
+if (!mode || !code) fail('The link is missing information. Try opening it from the email again.');
+else if (mode === 'verifyEmail') {
+  try {
+    await applyActionCode(auth, code);
+    if (auth.currentUser) { await auth.currentUser.reload(); await auth.currentUser.getIdToken(true); }
+    done('Email verified', 'Your email address is confirmed. If the SetShark extension is open, it will pick this up the next time it checks your account.', next);
+  } catch (e) { fail(e); }
+}
+else if (mode === 'resetPassword') {
+  try {
+    const email = await verifyPasswordResetCode(auth, code);
+    $('rEmail').textContent = email; show('vReset');
+    $('fReset').onsubmit = async ev => {
+      ev.preventDefault(); $('rerr').hidden = true;
+      const pw = $('npw').value;
+      if (pw.length < 8) { $('rerr').textContent = 'Use at least 8 characters.'; $('rerr').hidden = false; return; }
+      $('rBtn').disabled = true;
+      try {
+        await confirmPasswordReset(auth, code, pw);
+        try { await signInWithEmailAndPassword(auth, email, pw); } catch {}
+        done('Password updated', 'You’re signed in with your new password. Sign in again in the extension with the new password.', next === '/signin' ? '/account' : next);
+      } catch (e) { $('rerr').textContent = friendlyError(e); $('rerr').hidden = false; $('rBtn').disabled = false; }
+    };
+  } catch (e) { fail(e); }
+}
+else if (mode === 'recoverEmail') {
+  try {
+    const info = await checkActionCode(auth, code);
+    await applyActionCode(auth, code);
+    done('Email change undone', 'Your account email is back to ' + (info.data.email || 'its old address') + '. If you didn’t request the change, reset your password now.', '/signin', 'Go to sign in');
+  } catch (e) { fail(e); }
+}
+else if (mode === 'verifyAndChangeEmail') {
+  try {
+    await applyActionCode(auth, code);
+    done('Email updated', 'Your account now uses the new address. Sign in again with it.', '/signin', 'Go to sign in');
+  } catch (e) { fail(e); }
+}
+else fail('We don’t recognise this kind of link.');
+</script>
+</body>
+</html>
