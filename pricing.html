@@ -195,8 +195,9 @@ function paint() {
     : state('Coming soon to the Chrome Web Store');
   // SetShark+
   const plus = cta('plus'), apex = cta('apex');
+  const PLUS_SOON = state('Coming soon to the Chrome Web Store');
   if (!user) {
-    plus.innerHTML = `<a class="btn" href="${signinHref('/pricing')}">Sign in to buy</a>` + TAX_NOTE;
+    plus.innerHTML = CHROME_STORE_URL ? `<a class="btn" href="${signinHref('/pricing')}">Sign in to buy</a>` + TAX_NOTE : PLUS_SOON;
     if (APEX_LIVE) apex.innerHTML = prices.apex[apexCycle] ? `<a class="btn" href="${signinHref('/pricing')}">Sign in to subscribe</a>` : state('Coming soon');
     else waitlist(apex);
     return;
@@ -210,7 +211,7 @@ function paint() {
   if (plan === 'plus') {
     plus.innerHTML = state('You own SetShark+', true);
   } else {
-    plus.innerHTML = '<button type="button" data-buy="plus">Get SetShark+</button>' + TAX_NOTE;
+    plus.innerHTML = CHROME_STORE_URL ? '<button type="button" data-buy="plus">Get SetShark+</button>' + TAX_NOTE : PLUS_SOON;
   }
   const a = prices.apex[apexCycle];
   if (APEX_LIVE) apex.innerHTML = a ? `<button type="button" data-buy="apex">${plan === 'plus' ? 'Upgrade to Apex' : 'Get Apex'}</button>` + TAX_NOTE : state('Coming soon');
