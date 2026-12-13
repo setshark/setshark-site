@@ -74,7 +74,7 @@ a{color:inherit}
 .buy{background:#14233F;border:1px solid #23355A}
 .sellc{background:transparent;border:1px dashed #334566}
 .sellc .lbl{color:#94A3B8}
-.tools{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.swl{margin-top:16px;display:flex;flex-direction:column;gap:6px}.btn.ghost{background:transparent;color:#5EEAD4;border:1px solid #14B8A6;min-height:44px;cursor:pointer;font:inherit;font-weight:600}.btn.ghost:hover{background:rgba(20,184,166,.12)}.swl-sub{font-size:13px;color:#94A3B8}.swl form{display:flex;flex-wrap:wrap;gap:8px}.swl input{flex:1 1 200px;min-height:44px;border-radius:10px;border:1px solid #334566;background:#0B1528;color:#fff;padding:0 12px;font:inherit}.swl .msg{font-size:13px;color:#94A3B8}.swl .msg.err{color:#FCA5A5}.swl .done{color:#5EEAD4;font-weight:600}.status{display:flex;gap:18px;margin:-4px 0 14px;font-size:14px;color:#fff}.status span{display:inline-flex;align-items:center}.status .ck{width:16px;height:16px;margin-left:2px}.status .ck.hg{width:12px;height:16px;margin-left:4px}.status b{color:#5EEAD4;font-weight:600;margin-right:4px}.tools{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .tools li{font-size:13.5px;font-weight:500;color:#CBD5E1;border:1px solid #334566;border-radius:999px;padding:5px 12px;white-space:nowrap}
 .tease{position:relative;margin-top:6px}
 .tease .overlay{filter:blur(2.5px) saturate(.7);opacity:.55;max-width:none}
@@ -126,13 +126,14 @@ iframe.scrollwin{display:block;width:100%;border:0;overflow:auto}
       <div class="card sellc">
         <span class="lbl">For sellers · coming soon</span>
         <h2>SetShark Studio</h2>
-        <p>A full toolkit for running surprise sets, in the works:</p>
+        <p>A full toolkit for running and managing surprise sets.</p><p class="status"><span><b>Testing</b><svg class="ck" viewBox="0 0 16 16" aria-label="live" role="img"><circle cx="8" cy="8" r="8" fill="#14B8A6"/><path d="M4.5 8.3l2.3 2.3 4.7-5" fill="none" stroke="#0F1B33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Launching</b><svg class="ck hg" viewBox="2.5 0.5 11 15" aria-label="soon" role="img"><path d="M4 1.8h8M4 14.2h8M5 1.8v1.6c0 1.6 1.4 2.8 3 4.6 1.6-1.8 3-3 3-4.6V1.8M5 14.2v-1.6c0-1.6 1.4-2.8 3-4.6 1.6 1.8 3 3 3 4.6v1.6" fill="none" stroke="#5EEAD4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.4 13.2h3.2L8 11.4z" fill="#5EEAD4"/></svg></span></p>
         <ul class="tools"><li>Inventory Tool</li><li>Auto Set Builder</li><li>Live P/L</li><li>Run Next Autopilot</li><li>Auto Labels</li></ul>
         <div class="tease"><div class="overlay" role="img" aria-label="Concept of the SetShark Studio stream overlay">
       <div class="top"><svg class="logo" viewBox="0 0 120 120" style="width:26px;height:26px"><rect width="120" height="120" rx="26" fill="#fff"/><path clip-path="url(#nU)" d="M12 104 C14 62 44 18 104 10 C80 26 66 52 76 78 C80 90 92 100 108 104 Z" fill="#0F1B33"/><path clip-path="url(#nD)" d="M12 104 C14 62 44 18 104 10 C80 26 66 52 76 78 C80 90 92 100 108 104 Z" fill="#14B8A6"/><use href="#nS" stroke="#fff" stroke-width="7" fill="none"/></svg>Silver Saturday set<span class="badge">Shark-Certified</span></div>
       <div class="orow"><div><span>Spots left</span><strong>142/250</strong></div><div><span>Chases left</span><strong>9 of 20</strong></div><div><span>Odds now</span><strong>1:16</strong></div></div>
     </div>
   <i>Coming soon</i></div>
+        <div class="swl" id="studioWl"><button type="button" class="btn ghost" id="swlBtn">Get notified at launch</button><span class="swl-sub">Sellers first in line when Studio opens.</span></div>
       </div>
     </div>
   </div>
@@ -159,8 +160,8 @@ iframe.scrollwin{display:block;width:100%;border:0;overflow:auto}
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2"><rect x="2" y="9" width="20" height="6" rx="3"/><path d="M9 6l3 3 3-3M12 9v0"/></svg></div><h3>Chase racetrack</h3><p>See where every remaining chase should hit. The math adjusts with every pull, so the racetrack stays sharp as the set goes on.</p></div>
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2"><path d="M4 18h16M6 15l3-4 3 2 4-6 2 3"/></svg></div><h3>Floors in a row</h3><p>F.I.A.R. compares the current dry streak with fair odds, this set and the seller's history.</p></div>
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg></div><h3>A clear verdict</h3><p>The price tile weighs value against the spot price and says good buy or wait.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4M12 7.5v1.5M12 15.5V17"/></svg></div><h3>Real comps</h3><p>Saved comps, keyword values, melt for silver and gold, and grade-aware eBay sold averages.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Learns over time</h3><p>Every finished set is saved, so patterns across sellers and sets sharpen the estimates.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4M12 7.5v1.5M12 15.5V17"/></svg></div><h3>Real comps</h3><p>Real sold prices, not guesses. Pull eBay sold comps, save your own, and tap into a growing network of verified comps that stays current.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Learns over time</h3><p>Every finished set is saved and learned from, so the odds get sharper with each set you watch.</p></div>
     </div>
   </div>
 </section>
@@ -179,5 +180,23 @@ footer .brand{font-size:18px;color:var(--ink);text-decoration:none}footer .logo{
 </footer>
 <script>{const y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();}</script>
 <script type="module" src="/auth.js"></script>
+<script type="module">
+import { app, auth } from '/auth.js';
+import { getFirestore, doc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+const box=document.getElementById('studioWl'), KEY='ss_studio_waitlist';
+const joined=()=>{try{return localStorage.getItem(KEY)}catch{return null}};
+const done=()=>{box.innerHTML='<span class="done">✓ You’re on the list</span><span class="swl-sub">We’ll email you when Studio launches.</span>'};
+if(joined())done();else document.getElementById('swlBtn').onclick=()=>{
+  const u=auth.currentUser;
+  box.innerHTML=`<form novalidate><label for="swlEmail" class="swl-sub" style="width:100%">Email for the Studio waitlist</label><input id="swlEmail" type="email" autocomplete="email" required value="${u&&u.email?u.email.replace(/"/g,'&quot;'):''}"><button type="submit" class="btn">Notify me</button></form><span class="msg">Only used to tell you when Studio launches. <a href="/privacy#waitlist" style="color:inherit">Privacy</a></span>`;
+  const f=box.querySelector('form'),m=box.querySelector('.msg'),i=box.querySelector('input');i.focus();
+  f.onsubmit=async e=>{e.preventDefault();const email=i.value.trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>200){m.className='msg err';m.textContent='Enter a valid email address.';return}
+    const b=f.querySelector('button');b.disabled=true;b.textContent='Joining…';
+    try{await setDoc(doc(getFirestore(app),'studioWaitlist',email),{email,uid:auth.currentUser?auth.currentUser.uid:null,joinedAt:serverTimestamp(),source:'home'})}
+    catch(err){if(err.code!=='permission-denied'){b.disabled=false;b.textContent='Notify me';m.className='msg err';m.innerHTML='Couldn’t join right now. Email <a href="mailto:hello@setshark.app" style="color:inherit">hello@setshark.app</a> with “Studio waitlist”.';return}}
+    try{localStorage.setItem(KEY,'1')}catch{}done()};
+};
+</script>
 </body>
 </html>
