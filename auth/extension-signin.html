@@ -15,7 +15,10 @@ import { initializeAuth, inMemoryPersistence, browserPopupRedirectResolver, Goog
 
 // Only these extensions may use this page. Empty = any chrome-extension:// origin
 // (fine while the ID isn't pinned; add the store ID once manifest.json has a fixed "key").
-const ALLOWED_EXTENSION_IDS = [];
+const ALLOWED_EXTENSION_IDS = [
+  'dhiimdncjcdejighiiohhakmcoiehfnd', // Chrome Web Store
+  'aamedcijimcielehiokfppogoncnlhog', // unpacked (remove once everyone has moved)
+];
 
 const PARENT = (document.location.ancestorOrigins && document.location.ancestorOrigins[0]) || '';
 const allowed = PARENT.startsWith('chrome-extension://') &&
