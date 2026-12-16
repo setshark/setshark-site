@@ -19,7 +19,7 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#14B8A6" fill-opacity=".12"/><path d="M12 104 C14 62 44 18 104 10 C80 26 66 52 76 78 C80 90 92 100 108 104 Z" fill="#14B8A6"/></svg>SetShark</a>
-  <nav aria-label="Main"><a href="/pricing" aria-current="page">Pricing</a><a class="acct" data-acct href="/signin">Sign in</a></nav>
+  <nav aria-label="Main"><a href="https://chromewebstore.google.com/detail/dhiimdncjcdejighiiohhakmcoiehfnd" rel="noopener">Add to Chrome</a><a href="/pricing" aria-current="page">Pricing</a><a class="acct" data-acct href="/signin">Sign in</a></nav>
 </div></header>
 <main>
 <style>
@@ -104,7 +104,7 @@ import { app, auth, ready, onUser, signinHref, friendlyError } from '/auth.js';
 import { getFirestore, collection, query, where, getDocs, getDoc, doc, onSnapshot, addDoc, setDoc, serverTimestamp }
   from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
-const CHROME_STORE_URL = '';   // set once the extension is published
+const CHROME_STORE_URL = 'https://chromewebstore.google.com/detail/dhiimdncjcdejighiiohhakmcoiehfnd';
 const APEX_LIVE = false;       // flip to true when Apex launches
 // SetShark+ price comes from config/plusLaunch (public), never from the prices list.
 const PLUS_FALLBACK_PRICE_ID = 'price_1UkSRyINVPH0wg8nprWYA59H'; // launch price; the server picks the right one anyway

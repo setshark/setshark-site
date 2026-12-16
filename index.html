@@ -80,7 +80,7 @@ a{color:inherit}
 .tease .overlay{filter:blur(2.5px) saturate(.7);opacity:.55;max-width:none}
 .tease i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:600;font-family:"Space Grotesk",sans-serif;font-size:18px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;background:var(--teal);color:var(--navy);align-self:flex-start}
-.btn:hover{background:#2DD4BF}.btn:focus-visible{outline:3px solid #5EEAD4;outline-offset:3px}
+.btn:hover{background:#2DD4BF}.ctas{display:flex;flex-wrap:wrap;gap:10px;align-self:stretch}.ctas .btn.ghost{display:inline-flex;align-items:center;padding:0 22px;border-radius:12px;text-decoration:none}.cws{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:13px;color:#94A3B8}.btn:focus-visible{outline:3px solid #5EEAD4;outline-offset:3px}
 .overlay{background:var(--navy);border-radius:16px;padding:18px;color:#fff;display:grid;gap:12px;max-width:420px;margin-inline:auto}
 .overlay .top{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",sans-serif;font-weight:700}
 .overlay .badge{margin-left:auto;font-size:12px;background:var(--teal);color:var(--navy);border-radius:999px;padding:3px 10px;white-space:nowrap}
@@ -97,7 +97,7 @@ a{color:inherit}
 
 </style>
 <header class="hero" id="top">
-  <nav class="topnav" aria-label="Main"><a href="/pricing">Pricing</a><a class="acct" data-acct href="/signin">Sign in</a></nav>
+  <nav class="topnav" aria-label="Main"><a href="https://chromewebstore.google.com/detail/dhiimdncjcdejighiiohhakmcoiehfnd" rel="noopener">Add to Chrome</a><a href="/pricing">Pricing</a><a class="acct" data-acct href="/signin">Sign in</a></nav>
   <div class="wrap">
     <h1 class="mark"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="nU"><path d="M102 22 C70 26 30 46 34 62 C38 76 68 70 70 82 C72 94 44 102 4 100 L0 100 L0 0 L120 0 L120 22 Z"/></clipPath><clipPath id="nD"><path d="M102 22 C70 26 30 46 34 62 C38 76 68 70 70 82 C72 94 44 102 4 100 L0 100 L0 120 L120 120 L120 22 Z"/></clipPath><path id="nS" d="M102 22 C70 26 30 46 34 62 C38 76 68 70 70 82 C72 94 44 102 4 100"/></defs><rect width="120" height="120" rx="26" fill="#fff"/><path clip-path="url(#nU)" d="M12 104 C14 62 44 18 104 10 C80 26 66 52 76 78 C80 90 92 100 108 104 Z" fill="#0F1B33"/><path clip-path="url(#nD)" d="M12 104 C14 62 44 18 104 10 C80 26 66 52 76 78 C80 90 92 100 108 104 Z" fill="#14B8A6"/><g stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"><use href="#nS" transform="translate(-3.92 -.84)"/><use href="#nS" transform="translate(-3.27 -.7)"/><use href="#nS" transform="translate(-2.61 -.56)"/><use href="#nS" transform="translate(-1.96 -.42)"/><use href="#nS" transform="translate(-1.31 -.28)"/><use href="#nS" transform="translate(-.65 -.14)"/><use href="#nS"/><use href="#nS" transform="translate(.65 .14)"/><use href="#nS" transform="translate(1.31 .28)"/><use href="#nS" transform="translate(1.96 .42)"/><use href="#nS" transform="translate(2.61 .56)"/><use href="#nS" transform="translate(3.27 .7)"/><use href="#nS" transform="translate(3.92 .84)"/></g></svg><b>SetShark</b></h1>
     <p class="tagline">Never Swim <span class="blind">Blind</span>.</p>
@@ -121,7 +121,8 @@ iframe.scrollwin{display:block;width:100%;border:0;overflow:auto}
 .sample{font-size:12px;color:#94A3B8;text-align:center;margin:8px 0 0}
 </style>
         <figure style="margin:0"><div class="sw"><div class="scrollwin" tabindex="0" aria-label="The full SetShark side panel (v0.9.20) with sample numbers. Scroll to see every section."><img src="panel-full.webp" width="540" height="4763" alt="The SetShark side panel halfway through a 200-spot coin set: 76 spots left and a 14-spot dry run, 11 chases already hit (7 within one spot of the estimate, 3 close, 1 well off) and marked on Chase-Track, F.I.A.R. against the seller's history, a Good buy verdict, the “Buy now or wait?” forecast, what's left, the pull log, and Pattern tests flagging this seller for back-to-back hits"></div></div><figcaption class="sample">Scroll inside the panel to see every section · v0.9.20 with sample numbers</figcaption></figure>
-        <a class="btn" href="#features">See what it does</a>
+        <div class="ctas"><a class="btn" href="https://chromewebstore.google.com/detail/dhiimdncjcdejighiiohhakmcoiehfnd" rel="noopener">Add to Chrome, free</a><a class="btn ghost" href="#features">See what it does</a></div>
+        <p class="cws"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#5EEAD4" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Now on the Chrome Web Store</p>
       </div>
       <div class="card sellc" id="studio">
         <span class="lbl">For sellers · coming soon</span>
