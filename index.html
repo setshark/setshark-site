@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SetShark: live odds for Whatnot surprise sets</title>
-<meta name="description" content="SetShark is a free Chrome side panel for Whatnot surprise-set buyers: live chase odds on the next spot, average value per spot, floors in a row, and a racetrack of where the remaining hits should land.">
+<meta name="description" content="SetShark is a free Chrome side panel for Whatnot surprise-set buyers: live chase odds on the next spot, average value per spot, floors in a row, and Chase-Track, which shows where the remaining hits should land.">
 <link rel="canonical" href="https://setshark.app/">
 <meta name="theme-color" content="#0F1B33">
 <meta name="robots" content="index, follow">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="SetShark">
 <meta property="og:url" content="https://setshark.app/">
 <meta property="og:title" content="SetShark: Never Swim Blind">
-<meta property="og:description" content="Live chase odds, value per spot and a racetrack of where the remaining hits should land. For Whatnot surprise-set buyers.">
+<meta property="og:description" content="Live chase odds, value per spot and Chase-Track, which shows where the remaining hits should land. For Whatnot surprise-set buyers.">
 <meta property="og:image" content="https://setshark.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -37,7 +37,7 @@
 <style>
 /* VOICE: confident, tidy, a tool built by a buyer for buyers
    IDEA: the side panel itself, open beside a live show
-   PICTURE: a working SetShark panel with the chase racetrack
+   PICTURE: a working SetShark panel with Chase-Track
    COLOUR and TYPE: Deep Water navy #0F1B33, teal #14B8A6, ice #EAF2FC; Space Grotesk + Inter
    LAYOUT: navy hero band with the panel, then features, sellers, footer */
 :root{color-scheme:light dark;--navy:#0F1B33;--teal:#14B8A6;--tealTxt:light-dark(#0E7C70,#5EEAD4);
@@ -120,7 +120,7 @@ iframe.scrollwin{display:block;width:100%;border:0;overflow:auto}
 @media(max-width:600px){.scrollwin{height:560px}}
 .sample{font-size:12px;color:#94A3B8;text-align:center;margin:8px 0 0}
 </style>
-        <figure style="margin:0"><div class="sw"><div class="scrollwin" tabindex="0" aria-label="The full SetShark side panel (v0.9.17) with sample numbers. Scroll to see every section."><img src="panel-full.webp" width="540" height="4763" alt="The SetShark side panel halfway through a 200-spot coin set: 76 spots left and a 14-spot dry run, 11 chases already hit (7 within one spot of the estimate, 3 close, 1 well off) and marked on the chase racetrack, F.I.A.R. against the seller's history, a Good buy verdict, the If you wait forecast, what's left, the pull log, and Pattern tests flagging this seller for back-to-back hits"></div></div><figcaption class="sample">Scroll inside the panel to see every section · v0.9.17 with sample numbers</figcaption></figure>
+        <figure style="margin:0"><div class="sw"><div class="scrollwin" tabindex="0" aria-label="The full SetShark side panel (v0.9.20) with sample numbers. Scroll to see every section."><img src="panel-full.webp" width="540" height="4763" alt="The SetShark side panel halfway through a 200-spot coin set: 76 spots left and a 14-spot dry run, 11 chases already hit (7 within one spot of the estimate, 3 close, 1 well off) and marked on Chase-Track, F.I.A.R. against the seller's history, a Good buy verdict, the “Buy now or wait?” forecast, what's left, the pull log, and Pattern tests flagging this seller for back-to-back hits"></div></div><figcaption class="sample">Scroll inside the panel to see every section · v0.9.20 with sample numbers</figcaption></figure>
         <a class="btn" href="#features">See what it does</a>
       </div>
       <div class="card sellc" id="studio">
@@ -157,7 +157,7 @@ iframe.scrollwin{display:block;width:100%;border:0;overflow:auto}
     <p class="intro">Open it next to any live show. SetShark loads the checklist, tracks every chase as it hits and prices each spot from real comps, all in real time.</p>
     <div class="feats">
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></div><h3>Live odds and value</h3><p>Chase odds on the next spot, average value per spot and spots left, updated with every pull.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2"><rect x="2" y="9" width="20" height="6" rx="3"/><path d="M9 6l3 3 3-3M12 9v0"/></svg></div><h3>Chase racetrack</h3><p>See where every remaining chase should hit. The math adjusts with every pull, so the racetrack stays sharp as the set goes on.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2"><rect x="2" y="9" width="20" height="6" rx="3"/><path d="M9 6l3 3 3-3M12 9v0"/></svg></div><h3>Chase-Track</h3><p>See where every remaining chase should hit. The math adjusts with every pull, so Chase-Track stays sharp as the set goes on. An accuracy score shows how close it has been, and a purple dot points to a view that has done better.</p></div>
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2"><path d="M4 18h16M6 15l3-4 3 2 4-6 2 3"/></svg></div><h3>Floors in a row</h3><p>F.I.A.R. compares the current dry streak with fair odds, this set and the seller's history.</p></div>
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg></div><h3>A clear verdict</h3><p>The price tile weighs value against the spot price and says good buy or wait.</p></div>
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4M12 7.5v1.5M12 15.5V17"/></svg></div><h3>Real comps</h3><p>Real sold prices, not guesses. Pull eBay sold comps, save your own, and tap into a growing network of verified comps that stays current.</p></div>
