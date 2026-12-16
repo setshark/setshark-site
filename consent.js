@@ -16,6 +16,13 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
   gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:on?'granted':'denied'});
   gtag('js',new Date());gtag('config','G-TC5J622N6D');
 })();
+/* Funnel events: Add to Chrome clicks and checkout starts (no personal data). */
+document.addEventListener('click',function(e){
+  var t=e.target&&e.target.closest?e.target.closest('a[href*="chromewebstore.google.com"],[data-buy]'):null;if(!t)return;
+  if(t.hasAttribute('data-buy')){gtag('event','begin_checkout',{plan:t.getAttribute('data-buy'),page:location.pathname});return}
+  var where=t.closest('header,nav')?'header':t.closest('footer')?'footer':t.closest('details')?'faq':'body';
+  gtag('event','store_click',{link_location:where,page:location.pathname,transport_type:'beacon'});
+},true);
 /* Banner: shown only to visitors who must opt in and haven't chosen yet. Pages opt out with <meta name="ss-no-banner">. */
 (function(){
   function show(){
