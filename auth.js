@@ -7,7 +7,7 @@ import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/
 
 export const firebaseConfig = {
   apiKey: 'AIzaSyB7PYzNW1opjbjbysp63AbkjW_bjiQzKJQ',
-  authDomain: 'setshark.app',
+  authDomain: 'setshark-7c145.firebaseapp.com',
   projectId: 'setshark-7c145',
   storageBucket: 'setshark-7c145.firebasestorage.app',
   messagingSenderId: '788779450444',
