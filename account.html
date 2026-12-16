@@ -160,10 +160,10 @@ function paintPlan() {
     acts.innerHTML = '<button type="button" id="portal">Manage subscription</button>';
     $('portal').onclick = openPortal;
   } else if (plan === 'plus') {
-    $('planNote').textContent = 'You own SetShark+. Apex, with expanded pattern tools, premium price guides and the shared comp library, is coming soon.';
+    $('planNote').textContent = 'You own SetShark+. Apex, with expanded Shark Sense, premium price guides and the shared comp library, is coming soon.';
     acts.innerHTML = '<a class="btn ghost" href="/pricing">See plans</a>';
   } else {
-    $('planNote').textContent = 'Unlock the pattern tools and Auto-comp with SetShark+. Apex is coming soon.';
+    $('planNote').textContent = 'Unlock Shark Sense, Chase-Track and Auto-comp with SetShark+. Apex is coming soon.';
     acts.innerHTML = '<a class="btn" href="/pricing">See plans</a>';
   }
 }
@@ -178,7 +178,7 @@ async function openPortal() {
 
 const SHARE_NOTE = {
   plus: 'Share to receive. Turning this off also turns off names learned from other users.',
-  apex: 'Share to receive. Turning this off also turns off the comp library, learned names and expanded pattern tools.'
+  apex: 'Share to receive. Turning this off also turns off the comp library, learned names and expanded Shark Sense.'
 };
 function paintSharing() {
   const box = $('shareCtl');
