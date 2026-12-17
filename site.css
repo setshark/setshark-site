@@ -66,3 +66,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
 footer a{color:inherit}
 footer nav{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap}
 
+
+/* footer social icons */
+footer .social{display:inline-flex;gap:14px;align-items:center}footer .social a{display:inline-flex;color:var(--sub);transition:color .15s}footer .social a:hover{color:#14B8A6}footer .social svg{width:20px;height:20px}footer .social svg.wn{width:18px;height:18px}
